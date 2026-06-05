@@ -5,7 +5,12 @@
   const loginView = document.getElementById('loginView');
   const appView = document.getElementById('appView');
   const loginForm = document.getElementById('loginForm');
+  const forgotForm = document.getElementById('forgotForm');
   const loginError = document.getElementById('loginError');
+  const forgotError = document.getElementById('forgotError');
+  const forgotSuccess = document.getElementById('forgotSuccess');
+  const showForgotBtn = document.getElementById('showForgotBtn');
+  const showLoginBtn = document.getElementById('showLoginBtn');
   const logoutBtn = document.getElementById('logoutBtn');
   const logoutBtnMobile = document.getElementById('logoutBtnMobile');
   const navMenuToggle = document.getElementById('navMenuToggle');
@@ -55,43 +60,88 @@
     return day + ' ' + months[monthIdx].toLowerCase();
   }
 
+  function adminApiPhpPath(path) {
+    if (typeof path !== 'string' || !path.startsWith('/admin/api/')) return null;
+    const sub = path.replace(/^\/admin\/api\//, '');
+    const parts = sub.split('/').filter(Boolean);
+    const head = parts[0] || '';
+    const tail = parts[1] || '';
+    const qs = new URLSearchParams();
+    if (head === 'session') qs.set('action', 'admin-session');
+    else if (head === 'login') qs.set('action', 'admin-login');
+    else if (head === 'forgot-password') qs.set('action', 'admin-forgot-password');
+    else if (head === 'logout') qs.set('action', 'admin-logout');
+    else if (head === 'calendar') qs.set('action', 'admin-calendar');
+    else if (head === 'dashboard') qs.set('action', 'admin-dashboard');
+    else if (head === 'regenerate') qs.set('action', 'admin-regenerate');
+    else if (head === 'blocked-dates' && tail === 'toggle') qs.set('action', 'admin-blocked-toggle');
+    else if (head === 'bookings') {
+      qs.set('action', 'admin-bookings');
+      if (tail) qs.set('id', decodeURIComponent(tail));
+    } else if (head === 'tours') {
+      qs.set('action', 'admin-tours');
+      if (tail) qs.set('slug', decodeURIComponent(tail));
+    } else {
+      return null;
+    }
+    return '/api.php?' + qs.toString();
+  }
+
   async function api(path, options) {
-    let requestPath = path;
-    if (typeof requestPath === 'string' && requestPath.startsWith('/admin/api/')) {
-      const sub = requestPath.replace(/^\/admin\/api\//, '');
-      const parts = sub.split('/').filter(Boolean);
-      const head = parts[0] || '';
-      const tail = parts[1] || '';
-      const qs = new URLSearchParams();
-      if (head === 'session') qs.set('action', 'admin-session');
-      else if (head === 'login') qs.set('action', 'admin-login');
-      else if (head === 'logout') qs.set('action', 'admin-logout');
-      else if (head === 'calendar') qs.set('action', 'admin-calendar');
-      else if (head === 'dashboard') qs.set('action', 'admin-dashboard');
-      else if (head === 'regenerate') qs.set('action', 'admin-regenerate');
-      else if (head === 'blocked-dates' && tail === 'toggle') qs.set('action', 'admin-blocked-toggle');
-      else if (head === 'bookings') {
-        qs.set('action', 'admin-bookings');
-        if (tail) qs.set('id', decodeURIComponent(tail));
-      } else if (head === 'tours') {
-        qs.set('action', 'admin-tours');
-        if (tail) qs.set('slug', decodeURIComponent(tail));
-      }
-      requestPath = '/api.php?' + qs.toString();
+    const urls = [];
+    if (typeof path === 'string' && path.startsWith('/admin/api/')) {
+      urls.push(path);
+      const phpPath = adminApiPhpPath(path);
+      if (phpPath) urls.push(phpPath);
+    } else {
+      urls.push(path);
     }
 
-    const resp = await fetch(requestPath, {
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      ...options,
-    });
-    const data = await resp.json().catch(function() { return { ok: false, error: 'Ошибка ответа сервера' }; });
-    if (data.ok !== true) {
-      const err = new Error(data.error || (resp.ok ? 'Ошибка ответа сервера' : 'Ошибка запроса'));
-      err.status = resp.status || 0;
-      throw err;
+    let lastError = null;
+    for (let i = 0; i < urls.length; i += 1) {
+      const requestPath = urls[i];
+      try {
+        const resp = await fetch(requestPath, {
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          ...options,
+        });
+        const text = await resp.text();
+        if (/^\s*<\?php/i.test(text) || /^\s*<!DOCTYPE/i.test(text) || /^\s*<html/i.test(text)) {
+          lastError = new Error('not_json');
+          lastError.status = resp.status || 0;
+          continue;
+        }
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          lastError = new Error('Ошибка ответа сервера');
+          lastError.status = resp.status || 0;
+          continue;
+        }
+        if (data.ok !== true) {
+          const tryNext = i < urls.length - 1 && (
+            resp.status === 404 || resp.status === 405 ||
+            /not found/i.test(String(data.error || ''))
+          );
+          if (tryNext) {
+            lastError = new Error(data.error || 'Ошибка запроса');
+            lastError.status = resp.status || 0;
+            continue;
+          }
+          const err = new Error(data.error || (resp.ok ? 'Ошибка ответа сервера' : 'Ошибка запроса'));
+          err.status = resp.status || 0;
+          throw err;
+        }
+        return data;
+      } catch (fetchErr) {
+        if (fetchErr.status) throw fetchErr;
+        lastError = fetchErr;
+      }
     }
-    return data;
+    if (lastError) throw lastError;
+    throw new Error('Ошибка запроса');
   }
 
   function parseIsoDateLocal(dateStr) {
@@ -148,11 +198,29 @@
     });
   }
 
+  function showLoginForm() {
+    loginForm.hidden = false;
+    forgotForm.hidden = true;
+    forgotError.hidden = true;
+    forgotSuccess.hidden = true;
+    loginError.hidden = true;
+    document.getElementById('loginPassword')?.focus();
+  }
+
+  function showForgotForm() {
+    loginForm.hidden = true;
+    forgotForm.hidden = false;
+    forgotError.hidden = true;
+    forgotSuccess.hidden = true;
+    loginError.hidden = true;
+    document.getElementById('forgotEmail')?.focus();
+  }
+
   function showLogin() {
     document.body.classList.add('admin-body--login');
     loginView.hidden = false;
     appView.hidden = true;
-    document.getElementById('loginPassword')?.focus();
+    showLoginForm();
   }
 
   function showApp() {
@@ -327,16 +395,23 @@
   }
 
   async function checkSession() {
-    const data = await api('/admin/api/session');
-    if (data.loggedIn) {
-      showApp();
-      await bootstrap();
-    } else {
+    try {
+      const data = await api('/admin/api/session');
+      if (data.loggedIn) {
+        showApp();
+        await bootstrap();
+        return;
+      }
       showLogin();
+      loginError.hidden = true;
       if (!data.adminEnabled) {
         loginError.hidden = false;
         loginError.textContent = 'Задайте ADMIN_PASSWORD в .env и перезапустите сервер.';
       }
+    } catch (err) {
+      showLogin();
+      loginError.hidden = false;
+      loginError.textContent = err.message || 'Сервер недоступен. Запустите ./start-dev.sh';
     }
   }
 
@@ -353,6 +428,26 @@
     } catch (err) {
       loginError.hidden = false;
       loginError.textContent = err.message;
+    }
+  });
+
+  showForgotBtn?.addEventListener('click', showForgotForm);
+  showLoginBtn?.addEventListener('click', showLoginForm);
+
+  forgotForm?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    forgotError.hidden = true;
+    forgotSuccess.hidden = true;
+    try {
+      const data = await api('/admin/api/forgot-password', {
+        method: 'POST',
+        body: JSON.stringify({ email: document.getElementById('forgotEmail').value.trim() }),
+      });
+      forgotSuccess.hidden = false;
+      forgotSuccess.textContent = data.message || 'Новый пароль отправлен на почту.';
+    } catch (err) {
+      forgotError.hidden = false;
+      forgotError.textContent = err.message;
     }
   });
 
@@ -449,7 +544,7 @@
 
     const tourCounts = {};
     bookings.forEach(function(b) {
-      const name = (b.tour || '').trim() || 'Маршрут не выбран';
+      const name = (b.tour || '').trim() || 'Подберём маршрут';
       tourCounts[name] = (tourCounts[name] || 0) + 1;
     });
     const popular = Object.keys(tourCounts)
@@ -1577,8 +1672,5 @@
       .replace(/"/g, '&quot;');
   }
 
-  checkSession().catch(function(err) {
-    loginError.hidden = false;
-    loginError.textContent = err.message;
-  });
+  checkSession();
 })();

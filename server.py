@@ -13,7 +13,6 @@ import os
 import re
 import secrets
 import shutil
-import smtplib
 import subprocess
 import threading
 import time
@@ -21,10 +20,18 @@ import urllib.parse
 import urllib.request
 import uuid
 import mimetypes
-from email.mime.text import MIMEText
-from email.header import Header
 from datetime import datetime, timedelta
 from pathlib import Path
+
+from mail_utils import (
+    build_booking_email,
+    build_password_reset_email,
+    generate_password,
+    parse_recipients,
+    rate_limit_ok,
+    send_email,
+    set_admin_password,
+)
 
 BASE_DIR = Path(__file__).parent
 
@@ -48,7 +55,10 @@ SMTP_HOST = os.environ.get('SMTP_HOST', 'smtp.mail.ru')
 SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
 SMTP_LOGIN = os.environ.get('SMTP_LOGIN', '')
 SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
-EMAIL_TO = os.environ.get('EMAIL_TO', '')
+EMAIL_TO = os.environ.get('EMAIL_TO', 'tur-vkazan@mail.ru')
+EMAIL_CC = os.environ.get('EMAIL_CC', '')
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'tur-vkazan@mail.ru')
+RATE_LIMIT_FILE = BASE_DIR / 'data' / 'rate-limit.json'
 
 BOT_TOKEN = os.environ.get('BOT_TOKEN', '')
 CHAT_ID = os.environ.get('CHAT_ID', '')
@@ -350,37 +360,48 @@ def save_booking(data):
     save_bookings(bookings)
 
 
-def send_booking_email(name, phone, booking_date, booking_time='', tour='', guests='', telegram=''):
+def mail_recipients():
+    recipients = parse_recipients(EMAIL_TO) + parse_recipients(EMAIL_CC)
+    return list(dict.fromkeys(recipients))
+
+
+def send_booking_email(entry):
     try:
-        now = datetime.now().strftime('%d.%m.%Y %H:%M')
-        body_lines = ['Новая заявка с сайта Tur-VKazan', '', f'Имя: {name}']
-        if phone:
-            body_lines.append(f'Телефон: {phone}')
-        if telegram:
-            body_lines.append(f'Telegram: {telegram}')
-        if booking_date:
-            body_lines.append(f'Дата: {booking_date}')
-        if booking_time:
-            body_lines.append(f'Время: {booking_time}')
-        if tour:
-            body_lines.append(f'Интересует: {tour}')
-        if guests:
-            body_lines.append(f'Гостей: {guests}')
-        body_lines.extend(['', f'Время заявки: {now}'])
-
-        msg = MIMEText('\n'.join(body_lines), 'plain', 'utf-8')
-        msg['Subject'] = Header(f'Заявка с сайта: {name} — {booking_date}', 'utf-8')
-        msg['From'] = SMTP_LOGIN
-        msg['To'] = EMAIL_TO
-
-        server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10)
-        server.starttls()
-        server.login(SMTP_LOGIN, SMTP_PASSWORD)
-        server.sendmail(SMTP_LOGIN, [EMAIL_TO], msg.as_string())
-        server.quit()
-        print(f'✓ Email отправлен: {name}')
+        subject, html_body, text_body = build_booking_email(entry)
+        send_email(
+            smtp_host=SMTP_HOST,
+            smtp_port=SMTP_PORT,
+            smtp_login=SMTP_LOGIN,
+            smtp_password=SMTP_PASSWORD,
+            mail_from=SMTP_LOGIN,
+            recipients=mail_recipients(),
+            subject=subject,
+            html_body=html_body,
+            text_body=text_body,
+        )
+        print(f'✓ Email отправлен: {entry.get("name", "")}')
     except Exception as e:
         print(f'Email send error: {e}')
+
+
+def send_password_reset_email(new_password):
+    try:
+        subject, html_body, text_body = build_password_reset_email(new_password)
+        send_email(
+            smtp_host=SMTP_HOST,
+            smtp_port=SMTP_PORT,
+            smtp_login=SMTP_LOGIN,
+            smtp_password=SMTP_PASSWORD,
+            mail_from=SMTP_LOGIN,
+            recipients=[ADMIN_EMAIL],
+            subject=subject,
+            html_body=html_body,
+            text_body=text_body,
+        )
+        print(f'✓ Пароль отправлен на {ADMIN_EMAIL}')
+    except Exception as e:
+        print(f'Password reset email error: {e}')
+        raise
 
 
 def send_booking_telegram(name, phone, booking_date, booking_time='', tour='', guests='', telegram=''):
@@ -429,15 +450,7 @@ def dispatch_booking_notifications(entry):
     guests = entry.get('guests', '')
     if guests not in ('', None):
         guests = str(guests)
-    send_booking_email(
-        entry.get('name', ''),
-        entry.get('phone', ''),
-        entry.get('date', ''),
-        booking_time,
-        entry.get('tour', ''),
-        guests,
-        entry.get('telegram', ''),
-    )
+    send_booking_email(entry)
     send_booking_telegram(
         entry.get('name', ''),
         entry.get('phone', ''),
@@ -691,7 +704,7 @@ def compute_dashboard_stats():
 
     tour_counts = {}
     for booking in bookings:
-        name = (booking.get('tour') or '').strip() or 'Маршрут не выбран'
+        name = (booking.get('tour') or '').strip() or 'Подберём маршрут'
         tour_counts[name] = tour_counts.get(name, 0) + 1
     popular = sorted(tour_counts.items(), key=lambda item: (-item[1], item[0]))[:6]
 
@@ -884,6 +897,57 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
         except Exception:
             return
 
+    def _rewrite_api_php_path(self, method):
+        """Map hosting-style /api.php?action=... to local REST routes (dev server)."""
+        parsed = urllib.parse.urlparse(self.path)
+        if parsed.path != '/api.php':
+            return
+        query = urllib.parse.parse_qs(parsed.query)
+        action = (query.get('action', [''])[0] or '').strip()
+        if not action:
+            return
+
+        def qparam(key):
+            return (query.get(key, [''])[0] or '').strip()
+
+        if action == 'available-dates' and method == 'GET':
+            params = {key: qparam(key) for key in ('year', 'month', 'tour') if qparam(key)}
+            self.path = '/api/available-dates' + (('?' + urllib.parse.urlencode(params)) if params else '')
+            return
+        if action == 'can-book' and method == 'GET':
+            params = {key: qparam(key) for key in ('date', 'tour') if qparam(key)}
+            self.path = '/api/can-book' + (('?' + urllib.parse.urlencode(params)) if params else '')
+            return
+        if action == 'tours' and method == 'GET':
+            self.path = '/api/tours'
+            return
+        if action == 'booking' and method == 'POST':
+            self.path = '/api/booking'
+            return
+
+        admin_routes = {
+            'admin-session': ('/admin/api/session', 'GET'),
+            'admin-login': ('/admin/api/login', 'POST'),
+            'admin-logout': ('/admin/api/logout', 'POST'),
+            'admin-forgot-password': ('/admin/api/forgot-password', 'POST'),
+            'admin-calendar': ('/admin/api/calendar', 'GET'),
+            'admin-dashboard': ('/admin/api/dashboard', 'GET'),
+            'admin-regenerate': ('/admin/api/regenerate', 'POST'),
+            'admin-blocked-toggle': ('/admin/api/blocked-dates/toggle', 'POST'),
+        }
+        route = admin_routes.get(action)
+        if route and method == route[1]:
+            self.path = route[0]
+            return
+
+        if action == 'admin-bookings':
+            booking_id = qparam('id')
+            self.path = f'/admin/api/bookings/{booking_id}' if booking_id else '/admin/api/bookings'
+            return
+        if action == 'admin-tours':
+            slug = qparam('slug')
+            self.path = f'/admin/api/tours/{slug}' if slug else '/admin/api/tours'
+
     def _read_json_body(self):
         length = int(self.headers.get('Content-Length', 0))
         raw = self.rfile.read(length) if length else b'{}'
@@ -932,6 +996,7 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         self._normalize_proxy_path()
+        self._rewrite_api_php_path('GET')
         path = urllib.parse.urlparse(self.path).path
 
         if path in ('/tours', '/tours/', '/tours/index.html'):
@@ -1005,6 +1070,7 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         self._normalize_proxy_path()
+        self._rewrite_api_php_path('POST')
         path = urllib.parse.urlparse(self.path).path
 
         if path == '/api/booking':
@@ -1019,6 +1085,7 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_PUT(self):
         self._normalize_proxy_path()
+        self._rewrite_api_php_path('PUT')
         if urllib.parse.urlparse(self.path).path.startswith('/admin/api/'):
             self._handle_admin_api('PUT')
             return
@@ -1026,6 +1093,7 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_DELETE(self):
         self._normalize_proxy_path()
+        self._rewrite_api_php_path('DELETE')
         if urllib.parse.urlparse(self.path).path.startswith('/admin/api/'):
             self._handle_admin_api('DELETE')
             return
@@ -1090,8 +1158,43 @@ class BookingHandler(http.server.SimpleHTTPRequestHandler):
         threading.Thread(target=dispatch_booking_notifications, args=(entry,), daemon=True).start()
 
     def _handle_admin_api(self, method):
+        global ADMIN_PASSWORD
         path = urllib.parse.urlparse(self.path).path
         parts = [p for p in path.split('/') if p]
+
+        if path == '/admin/api/forgot-password' and method == 'POST':
+            data = self._read_json_body() or {}
+            email = (data.get('email') or '').strip().lower()
+            allowed = {ADMIN_EMAIL.lower(), SMTP_LOGIN.lower()}
+            generic_ok = {
+                'ok': True,
+                'message': 'Если адрес верный, новый пароль отправлен на почту.',
+            }
+            if email not in allowed:
+                self._send_json(generic_ok)
+                return
+            client_ip = self.client_address[0] if self.client_address else 'unknown'
+            if not rate_limit_ok(RATE_LIMIT_FILE, f'forgot:{client_ip}'):
+                self._send_json({'ok': False, 'error': 'Слишком много попыток. Попробуйте через час.'}, 429)
+                return
+            if not ADMIN_PASSWORD:
+                self._send_json({'ok': False, 'error': 'ADMIN_PASSWORD не задан в .env'}, 503)
+                return
+            if not all([SMTP_LOGIN, SMTP_PASSWORD]):
+                self._send_json({'ok': False, 'error': 'SMTP не настроен в .env'}, 503)
+                return
+            new_password = generate_password()
+            if not set_admin_password(BASE_DIR / '.env', new_password):
+                self._send_json({'ok': False, 'error': 'Не удалось обновить пароль'}, 500)
+                return
+            ADMIN_PASSWORD = new_password
+            try:
+                send_password_reset_email(new_password)
+            except Exception:
+                self._send_json({'ok': False, 'error': 'Не удалось отправить письмо. Проверьте SMTP в .env'}, 502)
+                return
+            self._send_json({'ok': True, 'message': f'Новый пароль отправлен на {ADMIN_EMAIL}'})
+            return
 
         if path == '/admin/api/login' and method == 'POST':
             data = self._read_json_body() or {}

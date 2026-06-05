@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>Кабинет | Тур в Казань</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/admin/admin.css?v=20260602b">
+  <link rel="stylesheet" href="/admin/admin.css?v=2026060518">
 </head>
 <body class="admin-body admin-body--login">
   <div class="admin-login" id="loginView">
@@ -26,6 +27,18 @@
         </label>
         <p class="admin-error" id="loginError" hidden></p>
         <button type="submit" class="admin-btn admin-btn--primary admin-btn--block">Войти</button>
+        <button type="button" class="admin-login-forgot" id="showForgotBtn">Забыли пароль?</button>
+      </form>
+      <form class="admin-login-card" id="forgotForm" hidden>
+        <p class="admin-login-forgot-lead">Введите почту администратора — отправим новый пароль для входа.</p>
+        <label class="admin-field admin-field--login">
+          <span>Email</span>
+          <input type="email" id="forgotEmail" autocomplete="email" required placeholder="tur-vkazan@mail.ru">
+        </label>
+        <p class="admin-error" id="forgotError" hidden></p>
+        <p class="admin-login-success" id="forgotSuccess" hidden></p>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--block">Отправить новый пароль</button>
+        <button type="button" class="admin-login-forgot" id="showLoginBtn">Вернуться ко входу</button>
       </form>
     </div>
   </div>
@@ -352,6 +365,6 @@
     </form>
   </dialog>
 
-  <script src="/admin/admin.js?v=20260602b"></script>
+  <script src="/admin/admin.js?v=2026060518"></script>
 </body>
 </html>

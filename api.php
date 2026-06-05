@@ -77,6 +77,102 @@ function get_blocked_set(string $blockedFile): array {
   return $set;
 }
 
+// ===== Slot model (mirrors server.py: long tours fill the day, max 2 short,
+// max 1 evening). Keep in sync with server.py validate_booking_slot(). =====
+const LONG_TOUR_HOURS = 4.0;
+const MAX_SHORT_TOURS_PER_DAY = 2;
+const EVENING_SLUGS = ['vechernyaya-kazan'];
+
+function parse_duration_hours(string $text): float {
+  $raw = str_replace(',', '.', mb_strtolower(trim($text), 'UTF-8'));
+  if (!preg_match('/(\d+(?:\.\d+)?)/', $raw, $m)) return 3.0;
+  $value = (float)$m[1];
+  $hasMin = mb_strpos($raw, 'мин', 0, 'UTF-8') !== false;
+  $hasHour = mb_strpos($raw, 'час', 0, 'UTF-8') !== false || mb_strpos($raw, ' ч', 0, 'UTF-8') !== false;
+  if ($hasMin && !$hasHour) return $value / 60.0;
+  return $value;
+}
+
+function build_tours_index(string $toursFile): array {
+  $tours = read_json_file($toursFile, []);
+  $idx = [];
+  if (is_array($tours)) {
+    foreach ($tours as $t) {
+      if (!is_array($t)) continue;
+      $name = mb_strtolower(trim((string)($t['tourName'] ?? '')), 'UTF-8');
+      if ($name === '') continue;
+      $slug = (string)($t['slug'] ?? '');
+      $fit = mb_strtolower((string)($t['fit'] ?? ''), 'UTF-8');
+      $hours = parse_duration_hours((string)($t['duration'] ?? ''));
+      $isEvening = in_array($slug, EVENING_SLUGS, true)
+        || mb_strpos($name, 'вечерн', 0, 'UTF-8') !== false
+        || mb_strpos($fit, 'вечерн', 0, 'UTF-8') !== false;
+      $idx[$name] = ['hours' => $hours, 'is_evening' => $isEvening, 'slug' => $slug];
+    }
+  }
+  return $idx;
+}
+
+function tour_meta(string $tourName, array $idx): array {
+  $name = mb_strtolower(trim($tourName), 'UTF-8');
+  if (isset($idx[$name])) return $idx[$name];
+  $isEvening = mb_strpos($name, 'вечерн', 0, 'UTF-8') !== false;
+  return ['hours' => 3.0, 'is_evening' => $isEvening, 'slug' => ''];
+}
+
+/** Active (non-cancelled) bookings for a given date. */
+function active_bookings_on(array $bookings, string $date): array {
+  $out = [];
+  foreach ($bookings as $b) {
+    if (!is_array($b)) continue;
+    if (($b['status'] ?? 'new') === 'cancelled') continue;
+    if (($b['date'] ?? '') === $date) $out[] = $b;
+  }
+  return $out;
+}
+
+/** Whether a date is at capacity given the slot model. */
+function day_is_full(array $active, array $idx): bool {
+  foreach ($active as $b) {
+    if (tour_meta((string)($b['tour'] ?? ''), $idx)['hours'] >= LONG_TOUR_HOURS) return true;
+  }
+  $shorts = 0;
+  foreach ($active as $b) {
+    if (tour_meta((string)($b['tour'] ?? ''), $idx)['hours'] < LONG_TOUR_HOURS) $shorts++;
+  }
+  return $shorts >= MAX_SHORT_TOURS_PER_DAY;
+}
+
+/** Returns error string if the tour cannot be booked on the date, else ''. */
+function validate_slot(string $date, string $tour, array $bookings, array $blockedSet, array $idx): string {
+  if (isset($blockedSet[$date])) return 'Эта дата закрыта (выходной).';
+  $active = active_bookings_on($bookings, $date);
+  foreach ($active as $b) {
+    if (tour_meta((string)($b['tour'] ?? ''), $idx)['hours'] >= LONG_TOUR_HOURS) {
+      return 'На этот день уже есть длинная экскурсия (от 4 ч).';
+    }
+  }
+  $meta = tour_meta($tour, $idx);
+  if ($meta['hours'] >= LONG_TOUR_HOURS) {
+    return $active ? 'Длинная экскурсия (от 4 ч) занимает весь день. Выберите другую дату.' : '';
+  }
+  $shorts = [];
+  foreach ($active as $b) {
+    if (tour_meta((string)($b['tour'] ?? ''), $idx)['hours'] < LONG_TOUR_HOURS) $shorts[] = $b;
+  }
+  if (count($shorts) >= MAX_SHORT_TOURS_PER_DAY) {
+    return 'На этот день уже две экскурсии. Выберите другую дату.';
+  }
+  if ($meta['is_evening']) {
+    foreach ($shorts as $b) {
+      if (tour_meta((string)($b['tour'] ?? ''), $idx)['is_evening']) {
+        return 'Вечерняя экскурсия на этот день уже запланирована.';
+      }
+    }
+  }
+  return '';
+}
+
 $action = isset($_GET['action']) ? (string)$_GET['action'] : '';
 if ($action === '') fail(400, 'Missing action');
 
@@ -133,28 +229,31 @@ if ($action === 'available-dates') {
   $tour = isset($_GET['tour']) ? trim((string)$_GET['tour']) : '';
 
   $blockedSet = get_blocked_set($blockedFile);
+  $idx = build_tours_index($toursFile);
 
   $rawBookings = read_json_file($bookingsFile, []);
   if (!is_array($rawBookings)) $rawBookings = [];
 
-  $activeByDate = [];
+  // Group active bookings by date (slot-aware: long tours fill the day).
+  $byDate = [];
   foreach ($rawBookings as $b) {
     if (!is_array($b)) continue;
     $date = isset($b['date']) && is_string($b['date']) ? $b['date'] : '';
     if (!iso_date($date)) continue;
-    $status = isset($b['status']) && is_string($b['status']) ? $b['status'] : 'new';
-    if ($status === 'cancelled') continue;
-    // NOTE: On PHP fallback we count day-level capacity only.
-    $activeByDate[$date] = ($activeByDate[$date] ?? 0) + 1;
+    if (($b['status'] ?? 'new') === 'cancelled') continue;
+    $byDate[$date][] = $b;
   }
 
-  $maxPerDay = 2;
   $schedule = [];
-  foreach ($activeByDate as $date => $count) {
+  foreach ($byDate as $date => $active) {
     $schedule[$date] = [
       'blocked' => false,
-      'full' => $count >= $maxPerDay,
-      'bookings' => array_fill(0, $count, ['kind' => 'day']),
+      'full' => day_is_full($active, $idx),
+      'bookings' => array_map(function($b) use ($idx) {
+        $m = tour_meta((string)($b['tour'] ?? ''), $idx);
+        $kind = $m['hours'] >= LONG_TOUR_HOURS ? 'long' : ($m['is_evening'] ? 'evening' : 'day');
+        return ['kind' => $kind];
+      }, $active),
     ];
   }
   foreach ($blockedSet as $date => $_) {
@@ -174,8 +273,7 @@ if ($action === 'available-dates') {
         $key = $cursor->format('Y-m-d');
         $isPast = $cursor < $today;
         $isBlocked = isset($blockedSet[$key]);
-        $count = $activeByDate[$key] ?? 0;
-        $isFull = $count >= $maxPerDay;
+        $isFull = isset($byDate[$key]) ? day_is_full($byDate[$key], $idx) : false;
         $available = !$isPast && !$isBlocked && !$isFull;
         $availability[$key] = [
           'available' => $available,
@@ -195,8 +293,8 @@ if ($action === 'available-dates') {
     'availability' => $availability,
     'tour' => $tour,
     'rules' => [
-      'maxShortPerDay' => $maxPerDay,
-      'longTourHours' => 4.0,
+      'maxShortPerDay' => MAX_SHORT_TOURS_PER_DAY,
+      'longTourHours' => LONG_TOUR_HOURS,
       'maxEveningPerDay' => 1,
     ],
   ], JSON_UNESCAPED_UNICODE);
@@ -216,22 +314,25 @@ if ($action === 'admin-calendar') {
     if (is_string($d) && iso_date($d)) $blockedSet[$d] = true;
   }
 
-  $activeByDate = [];
+  $idx = build_tours_index($toursFile);
+  $byDate = [];
   foreach ($bookings as $b) {
     if (!is_array($b)) continue;
     $date = isset($b['date']) && is_string($b['date']) ? $b['date'] : '';
     if (!iso_date($date)) continue;
-    $status = isset($b['status']) && is_string($b['status']) ? $b['status'] : 'new';
-    if ($status === 'cancelled') continue;
-    $activeByDate[$date] = ($activeByDate[$date] ?? 0) + 1;
+    if (($b['status'] ?? 'new') === 'cancelled') continue;
+    $byDate[$date][] = $b;
   }
-  $maxPerDay = 2;
   $schedule = [];
-  foreach ($activeByDate as $date => $count) {
+  foreach ($byDate as $date => $active) {
     $schedule[$date] = [
       'blocked' => isset($blockedSet[$date]),
-      'full' => $count >= $maxPerDay || isset($blockedSet[$date]),
-      'bookings' => array_fill(0, $count, ['kind' => 'day']),
+      'full' => day_is_full($active, $idx) || isset($blockedSet[$date]),
+      'bookings' => array_map(function($b) use ($idx) {
+        $m = tour_meta((string)($b['tour'] ?? ''), $idx);
+        $kind = $m['hours'] >= LONG_TOUR_HOURS ? 'long' : ($m['is_evening'] ? 'evening' : 'day');
+        return ['kind' => $kind];
+      }, $active),
     ];
   }
   foreach ($blockedSet as $date => $_) {
@@ -454,14 +555,9 @@ if ($action === 'can-book') {
 
   $rawBookings = read_json_file($bookingsFile, []);
   if (!is_array($rawBookings)) $rawBookings = [];
-  $maxPerDay = 2;
-  $activeCount = 0;
-  foreach ($rawBookings as $b) {
-    if (!is_array($b)) continue;
-    if (($b['status'] ?? 'new') === 'cancelled') continue;
-    if (($b['date'] ?? '') === $booking_date) $activeCount++;
-  }
-  $ok = $activeCount < $maxPerDay;
+  $idx = build_tours_index($toursFile);
+  $error = validate_slot($booking_date, $tour, $rawBookings, $blockedSet, $idx);
+  $ok = $error === '';
   echo json_encode(['ok' => true, 'available' => $ok, 'error' => $ok ? '' : 'На выбранную дату мест больше нет', 'date' => $booking_date, 'tour' => $tour], JSON_UNESCAPED_UNICODE);
   exit;
 }
@@ -495,14 +591,9 @@ if ($action === 'booking') {
   $rawBookings = read_json_file($bookingsFile, []);
   if (!is_array($rawBookings)) $rawBookings = [];
 
-  $maxPerDay = 2;
-  $activeCount = 0;
-  foreach ($rawBookings as $b) {
-    if (!is_array($b)) continue;
-    if (($b['status'] ?? 'new') === 'cancelled') continue;
-    if (($b['date'] ?? '') === $date) $activeCount++;
-  }
-  if ($activeCount >= $maxPerDay) fail(409, 'На выбранную дату мест больше нет');
+  $idx = build_tours_index($toursFile);
+  $slotError = validate_slot($date, $tour, $rawBookings, $blockedSet, $idx);
+  if ($slotError !== '') fail(409, $slotError);
 
   $entry = [
     'id' => bin2hex(random_bytes(16)),

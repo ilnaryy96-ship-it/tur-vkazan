@@ -22,12 +22,18 @@ cp .env.example .env
 nano .env
 ```
 
-### 3. Запустить сервер
+### 3. Запустить сервер разработки
 ```bash
 python3 server.py
 ```
 
 Сервер будет доступен по адресу: **http://localhost:8000**
+
+> **Прод vs разработка.** На хостинге (`tur-vkazan.ru`) работает PHP — `api.php`
+> (см. `.htaccess`). `server.py` используется только локально для разработки и
+> админки. Обе реализации используют одну модель занятости дат (длинные туры
+> занимают весь день, максимум 2 коротких, не более 1 вечернего) — держите их
+> в синхроне при изменении правил брони.
 
 ---
 
@@ -92,33 +98,51 @@ python3 server.py
 ```
 tur-vkazan/
 ├── index.html                # Главная страница
-├── server.py                 # Python сервер (бронирование + admin API)
-├── admin/                    # Админ-панель
+├── api.php                   # ПРОД: бронирование + admin API (PHP на хостинге)
+├── server.py                 # DEV: тот же API на Python для локальной разработки
+├── .htaccess                 # Роутинг хостинга (api.php, без прокси на Python)
+├── admin/                    # Админ-панель (admin.js → api.php или server.py)
 ├── data/
-│   ├── tours.json            # Контент маршрутов
+│   ├── tours.json            # Контент маршрутов (единый источник)
 │   └── blocked-dates.json    # Выходные / закрытые даты
-├── main.js                   # JavaScript логика сайта
+├── js/
+│   ├── site-config.js        # Конфиг (Metrika ID и т.п.)
+│   └── analytics.js          # Аналитика / цели
+├── main.js                   # JavaScript логика сайта (бронь, календарь)
 ├── styles.css                # Основные стили
 ├── styles-additions.css      # Дополнительные стили
 ├── .env.example              # Пример конфигурации (скопировать в .env)
-├── .gitignore                # Git исключения
-├── bookings.json             # Данные заявок (создаётся автоматически)
-├── bookings.log              # Лог заявок (создаётся автоматически)
+├── .gitignore                # Git исключения (.env, ключи, bookings.* не коммитятся)
+├── bookings.json             # Данные заявок (создаётся автоматически, не в git)
+├── bookings.log              # Лог заявок (создаётся автоматически, не в git)
 │
-├── obzornaya-kazan/
-├── vechernyaya-kazan/
-├── golubye-ozera/
-├── raifa/
-├── sviyazhsk/
-├── hram-vseh-religiy/
-├── big-tour-kazan/
-├── big-tour-tatarstan/
-├── kazan-golubye-ozera/
-├── kazan-hram-golubye-ozera/
-├── kazan-hram-vseh-religiy/
+├── obzornaya-kazan/  vechernyaya-kazan/  golubye-ozera/  raifa/  sviyazhsk/
+├── hram-vseh-religiy/  big-tour-kazan/  big-tour-tatarstan/  kazan-golubye-ozera/
+├── kazan-hram-golubye-ozera/  kazan-hram-vseh-religiy/  kazan-dve-tsivilizacii/
+├── kazanskiy-universitet/  zhemchuzhiny-kazani/  zhemchuzhiny-gostinogo-dvora/
+├── kazan-zilanty/  baumana-posad/        # SEO-страницы (генерируются из шаблона)
 │
 ├── images/                   # Изображения маршрутов
-└── tools/                    # generate-seo-pages.mjs, tour-page-template.mjs
+└── tools/                    # Скрипты сопровождения (см. ниже)
+```
+
+### Скрипты в `tools/`
+
+| Скрипт | Назначение |
+|--------|-----------|
+| `generate-seo-pages.mjs` | Генерирует SEO-страницы туров из `data/tours.json` + `tour-page-template.mjs` |
+| `tour-page-template.mjs` | Шаблон страницы тура (содержит `ASSET_VERSION` для кэш-бастинга) |
+| `bump-version.mjs` | Проставляет единый `?v=` на styles.css / styles-additions.css / main.js во всех HTML. **Запускать после правок CSS/JS.** |
+| `qa-check.mjs` | Smoke-тесты: страницы, ассеты, API, тестовая бронь |
+| `css-audit.mjs` | Read-only аудит CSS (дубли, размер, `!important`) |
+| `deploy-ftp.py` / `deploy-sftp.py` | Деплой на хостинг |
+
+```bash
+# После изменения CSS/JS — обновить кэш-бастинг везом одной командой:
+node tools/bump-version.mjs
+
+# Прогнать проверки (нужен запущенный server.py):
+node tools/qa-check.mjs
 ```
 
 ---
@@ -151,18 +175,22 @@ tur-vkazan/
 ## 🐛 Решённые проблемы
 
 ### ✅ Безопасность
-- [x] Перенесены учётные данные из кода в переменные окружения
-- [x] Создан `.env.example` для примера
-- [x] Добавлен `.gitignore` с исключениями
+- [x] Учётные данные в переменных окружения (`.env`), в коде нет секретов
+- [x] `.gitignore` исключает `.env`, приватный ключ деплоя, `ftp.pass`, `bookings.*`
+
+### ✅ Бэкенд
+- [x] Единая модель занятости дат в `api.php` (прод) и `server.py` (dev):
+      длинный тур (≥4 ч) занимает весь день, максимум 2 коротких, ≤1 вечернего
 
 ### ✅ Фронтенд
-- [x] Исправлено отображение времени рядом с календарём (2-колонная сетка)
-- [x] Единая форма бронирования на главной (календарь + время + телефон)
+- [x] Единая форма бронирования (sheet-модалка, шаги дата → гости → контакты → итог)
+- [x] Единый кэш-бастинг ассетов через `tools/bump-version.mjs`
 
-### ⏳ Планируется
-- [ ] Добавить видео файлы салона
-- [ ] Унифицировать номера телефонов
-- [ ] Улучшить обработку ошибок в fetch запросах
+### ⏳ Планируется / тех-долг
+- [ ] Задать `metrikaId` в `js/site-config.js`
+- [ ] Рефакторинг CSS: ~3200 `!important` и пересекающиеся блоки модалки
+      (требует визуальной регрессии по всем брейкпоинтам — не «слепая чистка»)
+- [ ] Опционально: минификация CSS/JS на сборке (gzip/brotli на хостинге уже даёт выигрыш)
 
 ---
 
@@ -170,7 +198,7 @@ tur-vkazan/
 
 - **Telegram:** @ilnarhh
 - **Email:** tur-vkazan@mail.ru
-- **Телефоны:** +7 (929) 201-00-50 | +7 (965) 588-58-87
+- **Телефон:** +7 (965) 588-58-87
 
 ---
 

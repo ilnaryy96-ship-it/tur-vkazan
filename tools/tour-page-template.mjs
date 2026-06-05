@@ -1,4 +1,7 @@
-const JS_VERSION = '20260602';
+// Single source of truth for cache-busting across generated pages.
+// Keep in sync with tools/bump-version.mjs (run it after editing CSS/JS).
+const ASSET_VERSION = '2026060511';
+const JS_VERSION = ASSET_VERSION;
 const KREML_MAP = 'https://yandex.ru/maps/-/CPTFRDZ4';
 const TRIPSTER_URL = 'https://experience.tripster.ru/guide/1487446/';
 
@@ -101,8 +104,8 @@ export function head(page, { siteUrl, buildTouristTripSchema, buildFaqSchema, bu
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="../styles.css">
- <link rel="stylesheet" href="../styles-additions.css?v=20260628">
+ <link rel="stylesheet" href="../styles.css?v=${ASSET_VERSION}">
+ <link rel="stylesheet" href="../styles-additions.css?v=${ASSET_VERSION}">
  <script type="application/ld+json">
 ${JSON.stringify(buildTouristTripSchema(page), null, 2)}
  </script>

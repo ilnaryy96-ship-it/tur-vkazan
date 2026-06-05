@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Политика обработки персональных данных — Тур в Казань</title>
+  <meta name="description" content="Политика обработки персональных данных сайта tur-vkazan.ru: какие данные собираются, для чего используются и как отозвать согласие." />
+  <link rel="canonical" href="https://tur-vkazan.ru/personal-data-policy.html" />
+  <meta name="theme-color" content="#071826" />
+  <link rel="icon" href="favicon_io/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon_io/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon_io/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon_io/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --dark:#071826;
+      --yellow:#b89252;
+      --text:#20242a;
+      --muted:#65717c;
+      --bg:#f7f3ee;
+      --card:#fffdf9;
+      --border:rgba(121,92,43,.16);
+      --safe-top:env(safe-area-inset-top,0px);
+      --safe-bottom:env(safe-area-inset-bottom,0px);
+      --safe-left:env(safe-area-inset-left,0px);
+      --safe-right:env(safe-area-inset-right,0px);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{
+      min-height:100vh;
+      padding:calc(28px + var(--safe-top)) calc(18px + var(--safe-right)) calc(42px + var(--safe-bottom)) calc(18px + var(--safe-left));
+      color:var(--text);
+      background:
+        radial-gradient(circle at top,rgba(184,146,82,.10) 0%,transparent 28%),
+        linear-gradient(180deg,#f7f3ee 0%,#fbf8f4 100%);
+      font-family:Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.68;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    a{color:inherit}
+    .page{width:min(880px,100%);margin:0 auto}
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:34px;
+    }
+    .brand{
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      color:#17212b;
+      text-decoration:none;
+      font-weight:850;
+      letter-spacing:-.02em;
+    }
+    .brand img{width:auto;height:62px;display:block}
+    .back{
+      min-height:42px;
+      padding:0 16px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:rgba(255,255,255,.62);
+      color:#26323a;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+      white-space:nowrap;
+      box-shadow:0 12px 28px rgba(7,24,38,.06);
+    }
+    .content{
+      padding:42px;
+      border:1px solid var(--border);
+      border-radius:30px;
+      background:rgba(255,255,255,.72);
+      box-shadow:0 24px 62px rgba(7,24,38,.08);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+    }
+    h1{
+      max-width:740px;
+      margin-bottom:14px;
+      color:#17212b;
+      font-size:clamp(34px,5vw,56px);
+      line-height:1.02;
+      letter-spacing:-.04em;
+      font-weight:800;
+    }
+    .lead{
+      max-width:720px;
+      margin-bottom:30px;
+      color:#56636c;
+      font-size:17px;
+      line-height:1.72;
+      font-weight:560;
+    }
+    section{
+      padding-top:24px;
+      margin-top:24px;
+      border-top:1px solid rgba(24,33,42,.08);
+    }
+    h2{
+      margin-bottom:10px;
+      color:#20242a;
+      font-size:22px;
+      line-height:1.18;
+      letter-spacing:-.025em;
+      font-weight:800;
+    }
+    p,li{
+      color:#4f5b65;
+      font-size:15px;
+      line-height:1.72;
+    }
+    ul{display:grid;gap:8px;margin:10px 0 0 20px}
+    .note{
+      margin-top:28px;
+      padding:16px 18px;
+      border:1px solid rgba(184,146,82,.20);
+      border-radius:20px;
+      background:rgba(184,146,82,.08);
+      color:#5d4721;
+      font-size:14px;
+      font-weight:650;
+    }
+    .contacts{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .contact-link{
+      min-height:40px;
+      padding:0 14px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#fff;
+      color:#17242c;
+      display:inline-flex;
+      align-items:center;
+      text-decoration:none;
+      font-size:14px;
+      font-weight:800;
+    }
+    .date{
+      margin-top:28px;
+      color:#7a858d;
+      font-size:13px;
+      font-weight:650;
+    }
+
+    @media(max-width:640px){
+      body{padding-top:calc(18px + var(--safe-top))}
+      .top{align-items:flex-start;margin-bottom:24px}
+      .brand img{height:48px}
+      .brand span{font-size:15px}
+      .back{min-height:38px;padding:0 13px;font-size:13px}
+      .content{padding:26px 20px;border-radius:24px}
+      h1{font-size:32px}
+      .lead{font-size:15px;margin-bottom:22px}
+      section{padding-top:20px;margin-top:20px}
+      h2{font-size:20px}
+      p,li{font-size:14px}
+      .contacts{display:grid}
+      .contact-link{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="/" aria-label="Тур в Казань">
+        <img src="images/logo.png" width="400" height="600" alt="">
+        <span>Тур в Казань</span>
+      </a>
+      <a class="back" href="/">На главную</a>
+    </header>
+
+    <main class="content">
+      <h1>Политика обработки персональных данных</h1>
+      <p class="lead">Настоящая политика описывает, какие персональные данные могут обрабатываться на сайте tur-vkazan.ru, для каких целей они используются и как можно связаться по вопросам обработки данных.</p>
+
+      <section>
+        <h2>1. Оператор данных</h2>
+        <p>Оператором персональных данных является владелец сайта «Тур в Казань», размещенного по адресу https://tur-vkazan.ru/. Контактные данные для обращений указаны в разделе «Контакты» настоящей политики.</p>
+      </section>
+
+      <section>
+        <h2>2. Какие данные обрабатываются</h2>
+        <p>При обращении через форму или мессенджеры могут обрабатываться следующие данные:</p>
+        <ul>
+          <li>имя или обращение, которое вы указываете;</li>
+          <li>предполагаемые даты поездки в Казань;</li>
+          <li>выбранный или интересующий маршрут;</li>
+          <li>текст сообщения и иные сведения, которые вы добровольно передаете при переписке;</li>
+          <li>технические данные, необходимые для работы сайта и внешних сервисов, например данные браузера, устройства и сетевого запроса.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Цели обработки</h2>
+        <p>Данные используются для подбора маршрута, ответа на запрос, согласования даты и времени экскурсии, связи с пользователем, улучшения работы сайта и выполнения требований применимого законодательства.</p>
+      </section>
+
+      <section>
+        <h2>4. Основание обработки</h2>
+        <p>Обработка выполняется на основании вашего согласия, которое выражается при отправке обращения, продолжении переписки или отметке согласия в форме на сайте.</p>
+      </section>
+
+      <section>
+        <h2>5. Передача третьим лицам</h2>
+        <p>Персональные данные не продаются и не передаются третьим лицам для самостоятельного маркетинга. Для связи и технической работы сайта могут использоваться сторонние сервисы, включая мессенджеры, сервисы карт, шрифтов и CDN. Такие сервисы могут обрабатывать технические данные по своим правилам.</p>
+      </section>
+
+      <section>
+        <h2>6. Срок хранения</h2>
+        <p>Данные хранятся в течение срока, необходимого для ответа на обращение, организации экскурсии и последующей коммуникации, если она требуется. Вы можете запросить удаление данных, направив обращение по контактам ниже.</p>
+      </section>
+
+      <section>
+        <h2>7. Права пользователя</h2>
+        <p>Вы можете запросить информацию об обработке ваших данных, уточнение, блокирование или удаление данных, а также отозвать согласие на обработку. Для этого достаточно направить сообщение с описанием запроса.</p>
+      </section>
+
+      <section>
+        <h2>8. Контакты</h2>
+        <p>По вопросам обработки персональных данных можно обратиться любым удобным способом:</p>
+        <div class="contacts">
+          <a class="contact-link" href="tel:+79655885887">+7 (965) 588-58-87</a>
+          <a class="contact-link" href="https://t.me/ilnarhh" target="_blank" rel="noopener">Telegram</a>
+          <a class="contact-link" href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener">MAX</a>
+        </div>
+      </section>
+
+      <p class="note">Продолжая пользоваться сайтом или отправляя обращение, вы подтверждаете, что ознакомились с этой политикой.</p>
+      <p class="date">Дата публикации: 25 мая 2026 года.</p>
+    </main>
+  </div>
+</body>
+</html>

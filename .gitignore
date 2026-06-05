@@ -1,0 +1,39 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+.deploy/ftp.pass
+.deploy/id_ed25519
+
+# Data files
+bookings.json
+bookings.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+.DS_Store?
+
+# Logs
+*.log
+
+# Tooling output / scratch
+output/
+.cursor/

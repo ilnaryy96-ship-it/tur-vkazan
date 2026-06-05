@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Кабинет | Тур в Казань</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css?v=20260602b">
+</head>
+<body class="admin-body admin-body--login">
+  <div class="admin-login" id="loginView">
+    <div class="admin-login-shell">
+      <div class="admin-login-brand">
+        <span class="admin-login-logo" aria-hidden="true">ТК</span>
+        <div>
+          <p class="admin-login-kicker">Тур в Казань</p>
+          <h1>Кабинет гида</h1>
+        </div>
+      </div>
+      <form class="admin-login-card" id="loginForm">
+        <label class="admin-field admin-field--login">
+          <span>Пароль</span>
+          <input type="password" id="loginPassword" autocomplete="current-password" required autofocus placeholder="Введите пароль">
+        </label>
+        <p class="admin-error" id="loginError" hidden></p>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--block">Войти</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-app" id="appView" hidden>
+    <div class="admin-nav-backdrop" id="navBackdrop" hidden aria-hidden="true"></div>
+    <aside class="admin-sidebar" aria-label="Навигация" id="adminSidebar">
+      <a class="admin-sidebar-brand" href="/" title="На главную сайта">
+        <span class="admin-sidebar-logo">ТК</span>
+        <div>
+          <strong>Тур в Казань</strong>
+          <span>Кабинет</span>
+        </div>
+      </a>
+      <nav class="admin-nav" id="adminNav">
+        <button type="button" class="admin-nav__btn admin-nav__leaf is-active" data-tab="calendar">
+          <span class="admin-nav__icon" aria-hidden="true">▦</span>
+          <span>Календарь</span>
+        </button>
+        <button type="button" class="admin-nav__btn admin-nav__leaf" data-tab="dashboard">
+          <span class="admin-nav__icon" aria-hidden="true">◉</span>
+          <span>Обзор</span>
+        </button>
+        <button type="button" class="admin-nav__btn admin-nav__leaf" data-tab="bookings">
+          <span class="admin-nav__icon" aria-hidden="true">☰</span>
+          <span>Заявки</span>
+          <span class="admin-nav__badge" id="navBadgeNew" hidden>0</span>
+        </button>
+
+        <div class="admin-nav-group is-open" data-nav-group="catalog">
+          <button type="button" class="admin-nav-group__head" aria-expanded="true">
+            <span>Каталог</span>
+            <span class="admin-nav-group__chev" aria-hidden="true">▾</span>
+          </button>
+          <div class="admin-nav-group__body">
+            <button type="button" class="admin-nav__btn admin-nav__sub" data-tab="tours" data-tour-filter="all">
+              <span>Все карточки</span>
+              <span class="admin-nav__count" data-tour-count="all">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn admin-nav__sub" data-tab="tours" data-tour-filter="van">
+              <span>На минивэне</span>
+              <span class="admin-nav__count" data-tour-count="van">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn admin-nav__sub" data-tab="tours" data-tour-filter="walking">
+              <span>Пешком</span>
+              <span class="admin-nav__count" data-tour-count="walking">0</span>
+            </button>
+            <button type="button" class="admin-nav__btn admin-nav__sub" data-tab="tours" data-tour-filter="combo">
+              <span>Комбо</span>
+              <span class="admin-nav__count" data-tour-count="combo">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <a class="admin-sidebar-link" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-mobile-bar">
+        <button type="button" class="admin-mobile-menu" id="navMenuToggle" aria-expanded="false" aria-controls="adminSidebar">Меню</button>
+        <div class="admin-mobile-bar-title">
+          <strong id="mobilePageTitle">Календарь</strong>
+          <span id="mobilePageSub">Заявки по дням</span>
+        </div>
+        <button type="button" class="admin-btn admin-btn--ghost admin-btn--compact" id="logoutBtnMobile">Выйти</button>
+      </header>
+      <header class="admin-topbar">
+        <div>
+          <h2 class="admin-page-title" id="pageTitle">Календарь</h2>
+          <p class="admin-page-sub" id="pageSubtitle">Занятые дни, выходные и заявки по датам</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="admin-btn admin-btn--ghost" id="refreshDashboard" hidden>Обновить</button>
+          <button type="button" class="admin-btn admin-btn--ghost" id="logoutBtn">Выйти</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <section class="admin-panel" id="panelDashboard" data-panel="dashboard" hidden>
+          <div class="admin-dash-core">
+            <div class="admin-dash-head">
+              <div>
+                <p class="admin-dash-kicker" id="dashboardGenerated">Статистика загружается…</p>
+                <p class="admin-dash-summary" id="dashboardSummary"></p>
+              </div>
+              <button type="button" class="admin-btn admin-btn--ghost admin-btn--icon-mobile" id="refreshDashboardBtn" title="Обновить" aria-label="Обновить">↻<span class="admin-btn-label-desktop"> Обновить</span></button>
+            </div>
+            <div class="admin-stats admin-stats--primary" id="dashboardStats"></div>
+            <button type="button" class="admin-dash-quick__btn admin-dash-quick__btn--solo" data-go-tab="bookings">
+              Все заявки <span class="admin-dash-quick__badge" id="quickBadgeNew" hidden>0</span>
+            </button>
+          </div>
+
+          <div class="admin-dash-extras">
+          <div class="admin-stats admin-stats--secondary" id="dashboardStats2"></div>
+
+          <div class="admin-card admin-card--calendar admin-card--wide">
+            <div class="admin-card-head">
+              <h3 id="dashboardMonthTitle">Месяц</h3>
+              <button type="button" class="admin-link-btn" data-go-tab="calendar">Открыть календарь</button>
+            </div>
+            <div class="admin-mini-cal" id="dashboardMonthCal"></div>
+            <div class="admin-mini-cal-legend">
+              <span><i class="admin-cal-dot is-free"></i> свободно</span>
+              <span><i class="admin-cal-dot is-booked"></i> занято</span>
+              <span><i class="admin-cal-dot is-blocked"></i> выходной</span>
+            </div>
+          </div>
+
+          <div class="admin-dash-grid">
+            <div class="admin-card admin-card--wide">
+              <div class="admin-card-head">
+                <h3>Заявки за 14 дней</h3>
+                <span class="admin-card-meta">по дате поступления</span>
+              </div>
+              <div class="admin-chart" id="dashboardBookingsChart"></div>
+            </div>
+            <div class="admin-card admin-card--wide">
+              <div class="admin-card-head">
+                <h3>Загрузка на 2 недели вперёд</h3>
+                <span class="admin-card-meta">клик по столбцу — день в календаре</span>
+              </div>
+              <div class="admin-chart admin-chart--schedule" id="dashboardScheduleChart"></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Каталог</h3>
+                <button type="button" class="admin-link-btn" data-go-tab="tours">Все карточки</button>
+              </div>
+              <div class="admin-catalog-stats" id="dashboardCatalog"></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Ближайшие туры</h3>
+                <button type="button" class="admin-link-btn" data-go-tab="calendar">Календарь</button>
+              </div>
+              <div class="admin-list" id="dashboardUpcoming"></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Требуют внимания</h3>
+                <button type="button" class="admin-link-btn" data-go-tab="bookings">Все заявки</button>
+              </div>
+              <div class="admin-list" id="dashboardRecent"></div>
+            </div>
+            <div class="admin-card admin-card--wide">
+              <div class="admin-card-head">
+                <h3>Популярные маршруты</h3>
+                <span class="admin-card-meta">по числу заявок</span>
+              </div>
+              <div class="admin-bars" id="dashboardPopular"></div>
+            </div>
+            <div class="admin-card">
+              <div class="admin-card-head">
+                <h3>Заявки по статусам</h3>
+              </div>
+              <div class="admin-status-grid" id="dashboardStatuses"></div>
+            </div>
+          </div>
+          </div>
+        </section>
+
+        <section class="admin-panel is-active" id="panelCalendar" data-panel="calendar">
+          <div class="admin-panel-head admin-panel-head--calendar">
+            <div class="admin-calendar-nav">
+              <button type="button" class="admin-icon-btn" id="calPrev" aria-label="Предыдущий месяц">‹</button>
+              <h3 class="admin-cal-month-title" id="calMonthLabel"></h3>
+              <button type="button" class="admin-icon-btn" id="calNext" aria-label="Следующий месяц">›</button>
+            </div>
+            <button type="button" class="admin-btn admin-btn--ghost admin-btn--compact admin-cal-refresh" id="refreshCalendar" title="Обновить">↻</button>
+          </div>
+          <div class="admin-cal-legend admin-cal-legend--mobile">
+            <span><i class="admin-cal-dot is-free"></i> свободно</span>
+            <span><i class="admin-cal-dot is-booked"></i> занято</span>
+            <span><i class="admin-cal-dot is-blocked"></i> выходной</span>
+          </div>
+          <div class="admin-cal-legend admin-cal-legend--desktop">
+            <span><i class="admin-cal-dot is-free"></i> Свободно</span>
+            <span><i class="admin-cal-dot is-booked"></i> Занято</span>
+            <span><i class="admin-cal-dot is-blocked"></i> Выходной</span>
+          </div>
+          <div class="admin-cal-grid" id="adminCalGrid"></div>
+          <div class="admin-day-detail" id="dayDetail">
+            <div id="dayDetailBody"></div>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="panelBookings" data-panel="bookings" hidden>
+          <div class="admin-panel-head admin-panel-head--split">
+            <h3>Заявки</h3>
+            <button type="button" class="admin-btn admin-btn--ghost" id="refreshBookings">Обновить</button>
+          </div>
+          <div class="admin-toolbar admin-toolbar--bookings">
+            <label class="admin-field admin-field--inline">
+              <span>Статус</span>
+              <select id="bookingsStatusFilter">
+                <option value="">Все</option>
+                <option value="new">Новые</option>
+                <option value="contacted">Связались</option>
+                <option value="confirmed">Подтверждены</option>
+                <option value="cancelled">Отменены</option>
+              </select>
+            </label>
+            <label class="admin-field admin-field--inline admin-field--grow">
+              <span>Поиск</span>
+              <input type="search" id="bookingsSearch" placeholder="Имя, телефон, маршрут…">
+            </label>
+          </div>
+          <div class="admin-bookings-mobile" id="bookingsMobileList" aria-live="polite"></div>
+          <div class="admin-table-wrap admin-table-wrap--desktop">
+            <table class="admin-table admin-table--bookings">
+              <thead>
+                <tr>
+                  <th>Получена</th>
+                  <th>Дата тура</th>
+                  <th>Имя</th>
+                  <th>Контакты</th>
+                  <th>Маршрут</th>
+                  <th>Гости</th>
+                  <th>Статус</th>
+                  <th>Заметка</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="bookingsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="admin-panel" id="panelTours" data-panel="tours" hidden>
+          <div class="admin-panel-head admin-panel-head--split">
+            <div>
+              <h3 id="toursPanelTitle">Каталог</h3>
+              <p class="admin-hint admin-hint--tight admin-hint--desktop" id="toursPanelHint">Карточки маршрутов на сайте</p>
+            </div>
+            <div class="admin-panel-actions">
+              <button type="button" class="admin-btn admin-btn--ghost" id="createTourBtn">+ Карточка</button>
+              <button type="button" class="admin-btn admin-btn--primary admin-btn--desktop" id="regenerateBtn">SEO-страницы</button>
+            </div>
+          </div>
+          <p class="admin-hint admin-hint--panel admin-hint--desktop">Не перегенерируются: obzornaya-kazan и карточки без SEO.</p>
+          <div class="admin-tours-layout">
+            <aside class="admin-tour-sidebar">
+              <div class="admin-tour-list" id="tourList"></div>
+            </aside>
+            <form class="admin-tour-form" id="tourForm">
+              <p class="admin-empty" id="tourEmpty">Выберите маршрут слева</p>
+              <div id="tourFields" hidden>
+                <p class="admin-tour-meta" id="tourPageLink"></p>
+                <div class="admin-form-grid">
+                  <label class="admin-field"><span>Название</span><input name="tourName" required></label>
+                  <label class="admin-field"><span>Slug</span><input name="slug" readonly></label>
+                  <label class="admin-field"><span>Тип</span>
+                    <select name="routeType">
+                      <option value="van">Минивэн</option>
+                      <option value="walking">Пешком</option>
+                      <option value="combo">Комбо</option>
+                    </select>
+                  </label>
+                  <label class="admin-field admin-field--check">
+                    <input type="checkbox" name="generatePage">
+                    <span>Генерировать SEO-страницу</span>
+                  </label>
+                  <label class="admin-field"><span>Цена</span><input name="price" required></label>
+                  <label class="admin-field"><span>Длительность</span><input name="duration" required></label>
+                  <label class="admin-field"><span>Гости</span><input name="audience"></label>
+                  <label class="admin-field"><span>Бейдж</span><input name="badge"></label>
+                  <label class="admin-field admin-field--full"><span>Title (SEO)</span><input name="title"></label>
+                  <label class="admin-field admin-field--full"><span>Description (SEO)</span><textarea name="description" rows="2"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Заголовок H1</span><input name="h1"></label>
+                  <label class="admin-field"><span>Hero image</span><input name="heroImage" placeholder="images/…"></label>
+                  <label class="admin-field"><span>Card image</span><input name="cardImage" placeholder="images/…"></label>
+                  <label class="admin-field admin-field--full"><span>Короткий лид</span><textarea name="lead" rows="2"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Описание (SEO-текст)</span><textarea name="seoText" rows="6"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Маршрут (по строкам)</span><textarea name="route" rows="6"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Галерея (пути, по строкам)</span><textarea name="gallery" rows="3"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Преимущества (заголовок|текст)</span><textarea name="advantages" rows="4"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>FAQ (вопрос|ответ)</span><textarea name="faq" rows="6"></textarea></label>
+                  <label class="admin-field admin-field--full"><span>Карта (iframe src)</span><input name="mapSrc"></label>
+                </div>
+                <div class="admin-form-actions">
+                  <button type="submit" class="admin-btn admin-btn--primary">Сохранить</button>
+                  <button type="button" class="admin-btn admin-btn--danger" id="deleteTourBtn" hidden>Удалить карточку</button>
+                  <span class="admin-save-note" id="tourSaveNote"></span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="admin-dialog" id="newTourDialog">
+    <form method="dialog" class="admin-dialog-card" id="newTourForm">
+      <h3>Новая карточка</h3>
+      <p class="admin-hint">Создаст запись в каталоге. SEO-страницу можно включить сразу или позже.</p>
+      <label class="admin-field">
+        <span>Название</span>
+        <input name="tourName" required placeholder="Например: Вечерняя набережная">
+      </label>
+      <label class="admin-field">
+        <span>Адрес (slug)</span>
+        <input name="slug" placeholder="Оставьте пустым — сформируется автоматически">
+      </label>
+      <label class="admin-field">
+        <span>Тип</span>
+        <select name="routeType">
+          <option value="van">На минивэне</option>
+          <option value="walking">Пешком</option>
+          <option value="combo">Комбо</option>
+        </select>
+      </label>
+      <label class="admin-field admin-field--check">
+        <input type="checkbox" name="generatePage" checked>
+        <span>Создать SEO-страницу при генерации</span>
+      </label>
+      <div class="admin-dialog-actions">
+        <button type="button" class="admin-btn admin-btn--ghost" id="newTourCancel">Отмена</button>
+        <button type="submit" class="admin-btn admin-btn--primary">Создать</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/admin/admin.js?v=20260602b"></script>
+</body>
+</html>

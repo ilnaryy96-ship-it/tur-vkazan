@@ -93,9 +93,11 @@ export function head(page, { siteUrl, buildTouristTripSchema, buildFaqSchema, bu
  <meta name="twitter:description" content="${esc(page.description)}" />
  <meta name="twitter:image" content="${siteUrl}/${esc(page.heroImage).replace(/^\//, '')}" />
  <meta name="theme-color" content="#071826" />
- <link rel="icon" href="../favicon_io/favicon.ico" sizes="any" />
+ <link rel="icon" href="/favicon.ico" sizes="48x48" />
+ <link rel="icon" type="image/png" sizes="48x48" href="../favicon_io/favicon-48x48.png" />
  <link rel="icon" type="image/png" sizes="32x32" href="../favicon_io/favicon-32x32.png" />
  <link rel="icon" type="image/png" sizes="16x16" href="../favicon_io/favicon-16x16.png" />
+ <link rel="icon" type="image/png" sizes="192x192" href="../favicon_io/android-chrome-192x192.png" />
  <link rel="apple-touch-icon" sizes="180x180" href="../favicon_io/apple-touch-icon.png" />
  <link rel="manifest" href="../favicon_io/site.webmanifest" />
  <link rel="preload" as="image" href="../${esc(page.heroImage)}" fetchpriority="high" />

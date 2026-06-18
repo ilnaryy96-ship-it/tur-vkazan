@@ -28,12 +28,10 @@
  <link rel="manifest" href="../favicon_io/site.webmanifest" />
  <link rel="preload" as="image" href="../images/vecherkazan.webp" fetchpriority="high" />
  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
- <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="../styles.css?v=2026060526">
- <link rel="stylesheet" href="../styles-additions.css?v=2026060526">
+ <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript><link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="../fonts/manrope.css">
+<link rel="stylesheet" href="../styles.css?v=2026060622">
+ <link rel="stylesheet" href="../styles-additions.css?v=2026061616">
  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -153,7 +151,7 @@
 }
  </script>
 </head>
-<body class="seo-page tour-route-stories-page tour-route-all-visible">
+<body class="seo-page route-page tour-route-stories-page tour-route-all-visible">
 <section class="hero seo-hero tour-hero-lite" id="top">
   <div class="hero-slideshow" aria-hidden="true">
     <div class="hero-slide is-active">
@@ -188,24 +186,33 @@
   <div class="container hero-inner">
     <div class="hero-content tour-hero-content">
       <h1>Вечерняя Казань</h1>
-      <p class="hero-trust" aria-label="Рейтинг 4,89 на Tripster, 9 отзывов. Гид Лилия, гид-историк">
+      <p class="hero-trust home-hero-trust" aria-label="Рейтинг 4,89 на Tripster. Гид Лилия, гид-экскурсовод">
       <span class="hero-trust-rating">
         <i class="fa-solid fa-star" aria-hidden="true"></i>
         <span class="hero-trust-score">4,89</span>
-        <a class="hero-trust-link" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">
-          <span class="hero-trust-link-full">9 отзывов на Tripster</span>
-          <span class="hero-trust-link-short" aria-hidden="true">Tripster</span>
-        </a>
+        <a class="hero-trust-link" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">Tripster</a>
       </span>
-      <span class="hero-trust-guide">Лилия · гид-историк</span>
+      <span class="hero-trust-guide">Лилия · гид-экскурсовод</span>
     </p>
       <p class="hero-text">Огни города и красивые виды</p>
       <div class="hero-cta-stack">
-        <p class="hero-price-lead"><span class="hero-price-amount">10 000 ₽</span><span class="hero-meta-note">за группу</span><span class="hero-price-duration">≈ 2 ч</span></p>
+        <div class="hero-price-calc" data-group-price="9000" data-max-guests="5" data-duration="≈ 2 ч">
+          <div class="hero-price-calc-main">
+            <span class="hero-price-per-person">1 800 ₽</span>
+            <span class="hero-price-per-unit">/чел</span>
+          </div>
+          <div class="hero-price-calc-stepper">
+            <button class="calc-stepper-btn calc-stepper-minus" type="button" aria-label="Меньше гостей">−</button>
+            <span class="calc-stepper-value">5</span>
+            <span class="calc-stepper-label">гостей</span>
+            <button class="calc-stepper-btn calc-stepper-plus" type="button" aria-label="Больше гостей">+</button>
+            <span class="hero-price-calc-total-inline">· <strong>9 000 ₽</strong> за группу</span>
+          </div>
+        </div>
         <div class="hero-buttons hero-actions">
           <button class="hero-book-btn" type="button" data-open-booking>
             <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-            Выбрать дату
+            Забронировать
           </button>
         </div>
       </div>
@@ -241,6 +248,10 @@
         <li><i class="fa-solid fa-gauge-simple" aria-hidden="true"></i><span class="tour-expect-item-copy"><strong>Лёгкое завершение дня</strong><span class="tour-expect-detail">Подходит после прогулки, ужина или приезда в Казань.</span></span></li>
         <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span class="tour-expect-item-copy"><strong>Встреча</strong><span class="tour-expect-detail"><a href="https://yandex.ru/maps/-/CPTFRDZ4" target="_blank" rel="noopener noreferrer">У кремля</a></span></span></li>
       </ul>
+      <div class="tour-includes-compact-mini">
+        <span class="tour-includes-mini-label">Включено в стоимость:</span> минивэн, гид-историк, фото-остановки, комфортный темп.<br/>
+        <span class="tour-includes-mini-muted">Отдельно:</span> билеты в музеи, питание, трансфер из аэропорта.
+      </div>
       <p class="tour-expect-audience tour-expect-audience--short">Пары и семьи · оплата после экскурсии</p>
       <p class="tour-expect-audience tour-expect-audience--full">Подходит для пар, семей и небольших групп · до 5 гостей · вечерние виды и фото-точки · оплата после экскурсии</p>
     </div>
@@ -257,7 +268,7 @@
     <div class="tour-route-stories">
       <article class="tour-route-story is-reverse">
         <div class="tour-route-story-photo">
-          <img src="../images/vecherkazan.webp" width="1122" height="1402" alt="Казанский Кремль вечером" loading="lazy" decoding="async">
+          <img src="../images/vecherkazan.webp" width="1122" height="1402" alt="Казанский Кремль вечером" loading="lazy" decoding="async" srcset="../images/vecherkazan-480.webp 480w, ../images/vecherkazan-768.webp 768w, ../images/vecherkazan.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
         </div>
         <div class="tour-route-story-copy">
           <h3>Кремль</h3>
@@ -268,7 +279,7 @@
 
       <article class="tour-route-story">
         <div class="tour-route-story-photo">
-          <img src="../images/chasha_vecher.webp" width="600" height="400" alt="Чаша — Центр семьи «Казан»" loading="lazy" decoding="async">
+          <img src="../images/chasha_vecher.webp" width="600" height="400" alt="Чаша — Центр семьи «Казан»" loading="lazy" decoding="async" srcset="../images/chasha_vecher-480.webp 480w, ../images/chasha_vecher-768.webp 768w, ../images/chasha_vecher.webp 600w" sizes="(max-width: 760px) 72vw, 272px">
         </div>
         <div class="tour-route-story-copy">
           <h3>Чаша</h3>
@@ -279,7 +290,7 @@
 
       <article class="tour-route-story is-reverse">
         <div class="tour-route-story-photo">
-          <img src="../images/teatr_kukol.webp" width="1080" height="765" alt="Казанский государственный театр кукол «Экият»" loading="lazy" decoding="async">
+          <img src="../images/teatr_kukol.webp" width="1080" height="765" alt="Казанский государственный театр кукол «Экият»" loading="lazy" decoding="async" srcset="../images/teatr_kukol-480.webp 480w, ../images/teatr_kukol-768.webp 768w, ../images/teatr_kukol.webp 1080w" sizes="(max-width: 760px) 72vw, 272px">
         </div>
         <div class="tour-route-story-copy">
           <h3>Кукольный театр «Экият»</h3>
@@ -290,7 +301,7 @@
 
       <article class="tour-route-story">
         <div class="tour-route-story-photo">
-          <img src="../images/teatr_kamala.webp" width="1920" height="1440" alt="Театр им. Г. Камала" loading="lazy" decoding="async">
+          <img src="../images/teatr_kamala.webp" width="1920" height="1440" alt="Театр им. Г. Камала" loading="lazy" decoding="async" srcset="../images/teatr_kamala-480.webp 480w, ../images/teatr_kamala-768.webp 768w, ../images/teatr_kamala.webp 1920w" sizes="(max-width: 760px) 72vw, 272px">
         </div>
         <div class="tour-route-story-copy">
           <h3>Театр Камала</h3>
@@ -301,7 +312,7 @@
 
       <article class="tour-route-story is-reverse">
         <div class="tour-route-story-photo">
-          <img src="../images/dvorec_vecher.webp" width="1000" height="564" alt="Дворец земледельцев вечером" loading="lazy" decoding="async">
+          <img src="../images/dvorec_vecher.webp" width="1000" height="564" alt="Дворец земледельцев вечером" loading="lazy" decoding="async" srcset="../images/dvorec_vecher-480.webp 480w, ../images/dvorec_vecher-768.webp 768w, ../images/dvorec_vecher.webp 1000w" sizes="(max-width: 760px) 72vw, 272px">
         </div>
         <div class="tour-route-story-copy">
           <h3>Дворец земледельцев</h3>
@@ -324,7 +335,7 @@
   <div class="container">
     <div class="section-head">
       <h2><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Что входит в стоимость</h2>
-      <p class="section-subtitle">10 000 ₽ — за маршрут для вашей компании до 5 гостей</p>
+      <p class="section-subtitle">9 000 ₽ — за маршрут для вашей компании до 5 гостей</p>
     </div>
     <div class="tour-includes-grid">
       <div class="tour-includes-col">
@@ -354,21 +365,114 @@
     <p class="seo-includes-note">Оплата после экскурсии — наличными или переводом. Предоплата не требуется.</p>
   </div>
 </section>
-<section id="guide" class="tour-guide-section" aria-label="Ваш гид">
+<section id="priceValue" class="price-value-section" aria-label="Почему такая цена">
   <div class="container">
-    <div class="guide-editorial tour-guide-card">
-      <div class="guide-editorial-photo">
-        <img src="../images/ava.webp" width="1144" height="1375" alt="Лилия, гид-историк" loading="lazy" decoding="async">
-      </div>
-      <div class="guide-editorial-copy">
-        <p class="guide-editorial-kicker">Ваш гид</p>
-        <h2>Лилия</h2>
-        <p class="guide-editorial-role">Аккредитованный гид-историк · 200+ экскурсий по Казани</p>
-        <p class="guide-editorial-text">Комфортный темп, живые истории и остановки для фото — без спешки и больших групп. Помогает собрать цельную картину города и Татарстана за один маршрут.</p>
-        <p class="guide-editorial-tripster"><a href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">4,89 · 9 отзывов на Tripster <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
-      </div>
+    <div class="section-head">
+      <h2><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>Почему такая цена</h2>
+      <p class="section-subtitle">Индивидуальный формат — не групповой автобус по минимальной цене</p>
     </div>
+    <p class="price-value-lead">Цены на сайте выше, чем у массовых обзорных от 2&nbsp;000–3&nbsp;000&nbsp;₽ с человека — это разные форматы. Мы не гонимся за минимальной ценой в большом автобусе: работаем с небольшой компанией, с аккредитованным гидом и маршрутом под вас.</p>
+    <div class="price-value-grid">
+      <article class="price-value-card">
+        <i class="fa-solid fa-users" aria-hidden="true"></i>
+        <h3>Цена за вашу компанию</h3>
+        <p>На карточке — стоимость всего маршрута до 5 гостей, не билет в группу на 20–40 человек.</p>
+      </article>
+      <article class="price-value-card">
+        <i class="fa-solid fa-van-shuttle" aria-hidden="true"></i>
+        <h3>Только ваша группа</h3>
+        <p>Минивэн или пеший маршрут без чужих туристов, общего темпа и заученного текста для толпы.</p>
+      </article>
+      <article class="price-value-card">
+        <i class="fa-solid fa-user-graduate" aria-hidden="true"></i>
+        <h3>Гид с опытом</h3>
+        <p>Аккредитованный экскурсовод, старший научный сотрудник музея РТ, 600+ экскурсий, рейтинг 4,89 на Tripster.</p>
+      </article>
+      <article class="price-value-card">
+        <i class="fa-solid fa-route" aria-hidden="true"></i>
+        <h3>Живой маршрут</h3>
+        <p>Фото-остановки, комфортный темп и возможность скорректировать план по ходу, если позволяет время.</p>
+      </article>
+      <article class="price-value-card">
+        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+        <h3>Логистика включена</h3>
+        <p>Маршрут продуман по времени и парковкам — не нужно собирать поездку по частям и договариваться с водителем отдельно.</p>
+      </article>
+      <article class="price-value-card">
+        <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+        <h3>Честная оплата</h3>
+        <p>Предоплата не требуется — платите после экскурсии. На карточке указана итоговая цена за группу.</p>
+      </article>
+    </div>
+    <aside class="price-value-math">
+      <p><strong>9 000 ₽</strong> за компанию до 5 гостей. При 5 гостях — <strong>1 800 ₽</strong> на человека: без чужих в салоне и без предоплаты.</p>
+    </aside>
   </div>
+</section>
+
+<section id="guide" class="tour-guide-section">
+ <div class="container">
+ <h2 class="section-title">Ваш экипаж</h2>
+ <div class="crew-grid">
+ <div class="guide-editorial tour-guide-card" aria-label="О гиде и машине">
+ <div class="guide-editorial-photo">
+ <img src="../images/ava.webp" width="1144" height="1375" alt="Лилия, гид-экскурсовод" loading="lazy" decoding="async" srcset="../images/ava-480.webp 480w, ../images/ava-768.webp 768w, ../images/ava.webp 1144w" sizes="(max-width: 760px) 50vw, 360px">
+ </div>
+ <div class="guide-editorial-copy">
+ <p class="guide-editorial-kicker">Личный проводник</p>
+ <h2>Лилия</h2>
+ <p class="guide-editorial-role">Аккредитованный гид-экскурсовод, старший научный сотрудник Национального музея РТ · 600+ экскурсий по Казани</p>
+ <p class="guide-editorial-text">Комфортный темп, живые истории и остановки для фото — без спешки и больших групп. Помогает собрать цельную картину города и Татарстана за один маршрут.</p>
+
+  <div class="about-reviews reviews-compact-wrap">
+   <a class="reviews-compact" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer" aria-label="Отзывы на Tripster: рейтинг 4,89 из 5, 9 отзывов">
+    <span class="reviews-compact-score"><i class="fa-solid fa-star" aria-hidden="true"></i><strong>4,89</strong></span>
+    <span class="reviews-compact-copy">9 отзывов на Tripster · гости отмечают спокойный темп и живой рассказ Лилии</span>
+    <span class="reviews-compact-link">Смотреть</span>
+   </a>
+  </div>
+  <div class="about-platforms" aria-label="Профили на других платформах">
+   <a class="platform-chip" href="https://www.avito.ru/brands/371bf3afe289d3f3cfc2cfdb6d23a655/all?gdlkerfdnwq=101&page_from=from_item_card_icon&iid=7614801443&sellerId=9743d288a97195966b88fe50e56cc349" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="../images/platform-avito-icon.png" width="20" height="20" alt=""></span>
+    <span>Авито</span>
+   </a>
+   <a class="platform-chip" href="https://russpass.ru/provider-profile/69ff73a50514493e0b51ee31?excursionId=6a33e5b968b83be91710bc8d" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="../images/platform-russpass-icon.svg" width="20" height="20" alt=""></span>
+    <span>Russpass</span>
+   </a>
+   <a class="platform-chip" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="../images/platform-tripster-icon.png" width="20" height="20" alt="Tripster"></span>
+    <span>Tripster</span>
+   </a>
+  </div>
+ </div>
+</div>
+
+ <div class="home-van-editorial tour-guide-card" aria-label="Наш минивэн">
+  <div class="home-van-editorial-photo">
+   <img src="../images/minivan.webp" width="768" height="1024" alt="Honda Stepwgn для экскурсий в Казани" loading="lazy" decoding="async" srcset="../images/minivan-480.webp 480w, ../images/minivan-768.webp 768w, ../images/minivan.webp 768w" sizes="(max-width: 760px) 50vw, 360px">
+  </div>
+  <div class="home-van-editorial-copy">
+   <p class="home-van-kicker">Как проходят поездки</p>
+   <h2>Honda Stepwgn</h2>
+   <p class="home-van-lead">Минивэн до 5 гостей</p>
+   <p class="home-van-text">Поездки проходят в небольших группах — спокойно, без спешки и с комфортными остановками по маршруту. Цена на сайте указана за маршрут для вашей компании, а не за человека.</p>
+   <ul class="home-van-points">
+    <li>Только ваша компания — без группового автобуса и чужих гостей</li>
+    <li>Кондиционер, чистый салон, комфортные сиденья</li>
+    <li>Маршруты на минивэне начинаются у Казанского кремля</li>
+   </ul>
+   <div class="home-van-actions">
+    <button class="home-van-video-btn" type="button" data-action="salon-video">
+     <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+     Видео салона
+    </button>
+    <a class="home-van-catalog-link" href="../index.html#vanTours">Смотреть маршруты на минивэне</a>
+   </div>
+  </div>
+ </div>
+ </div>
+ </div>
 </section>
 <section id="reviews" class="tour-reviews">
   <div class="container">
@@ -379,9 +483,7 @@
     <div class="tripster-rating-banner">
       <div class="tripster-rating-banner-main">
         <p class="tripster-rating-value" aria-label="Средний рейтинг 4,89 из 5">4,89</p>
-        <div class="tripster-rating-copy">
-          <p class="tripster-rating-count">9 отзывов путешественников</p>
-          <p class="tripster-rating-note">Tripster публикует отзывы только после посещения</p>
+        <div class="tripster-rating-copy">          <p class="tripster-rating-note">Tripster публикует отзывы только после посещения</p>
         </div>
       </div>
       <a class="tripster-rating-cta" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">Все отзывы на Tripster</a>
@@ -413,7 +515,7 @@
         <p class="review-author">Александра</p>
       </article>
     </div>
-    <p class="tour-reviews-note">Цитаты — с <a href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">профиля гида на Tripster</a>. Рейтинг <strong>4,89</strong> и <strong>9 отзывов</strong> проверены <time datetime="2026-05-31">31 мая 2026</time>.</p>
+    <p class="tour-reviews-note">Цитаты — с <a href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">профиля гида на Tripster</a>. Рейтинг <strong>4,89</strong> проверен <time datetime="2026-05-31">31 мая 2026</time>.</p>
   </div>
 </section>
 <section id="tourGallery" class="tour-gallery-section">
@@ -423,13 +525,25 @@
     </div>
     <div class="gallery-grid tour-gallery-editorial">
       <figure class="gallery-item gallery-item--wide">
-        <img src="../images/vecherkazan.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 1" loading="lazy" decoding="async">
+        <img src="../images/vecherkazan.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 1" loading="lazy" decoding="async" srcset="../images/vecherkazan-480.webp 480w, ../images/vecherkazan-768.webp 768w, ../images/vecherkazan.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
       </figure>
       <figure class="gallery-item">
-        <img src="../images/kreml.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 2" loading="lazy" decoding="async">
+        <img src="../images/kreml.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 2" loading="lazy" decoding="async" srcset="../images/kreml-480.webp 480w, ../images/kreml-768.webp 768w, ../images/kreml.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
       </figure>
       <figure class="gallery-item">
-        <img src="../images/kazan.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 3" loading="lazy" decoding="async">
+        <img src="../images/chasha_vecher.webp" width="600" height="400" alt="Чаша — Центр семьи «Казан» вечером" loading="lazy" decoding="async" srcset="../images/chasha_vecher-480.webp 480w, ../images/chasha_vecher-768.webp 768w, ../images/chasha_vecher.webp 600w" sizes="(max-width: 760px) 72vw, 272px">
+      </figure>
+      <figure class="gallery-item">
+        <img src="../images/teatr_kukol.webp" width="1080" height="765" alt="Театр кукол «Экият»" loading="lazy" decoding="async" srcset="../images/teatr_kukol-480.webp 480w, ../images/teatr_kukol-768.webp 768w, ../images/teatr_kukol.webp 1080w" sizes="(max-width: 760px) 72vw, 272px">
+      </figure>
+      <figure class="gallery-item">
+        <img src="../images/teatr_kamala.webp" width="1920" height="1440" alt="Театр им. Г. Камала" loading="lazy" decoding="async" srcset="../images/teatr_kamala-480.webp 480w, ../images/teatr_kamala-768.webp 768w, ../images/teatr_kamala.webp 1920w" sizes="(max-width: 760px) 72vw, 272px">
+      </figure>
+      <figure class="gallery-item">
+        <img src="../images/dvorec_vecher.webp" width="1000" height="564" alt="Дворец земледельцев вечером" loading="lazy" decoding="async" srcset="../images/dvorec_vecher-480.webp 480w, ../images/dvorec_vecher-768.webp 768w, ../images/dvorec_vecher.webp 1000w" sizes="(max-width: 760px) 72vw, 272px">
+      </figure>
+      <figure class="gallery-item">
+        <img src="../images/kazan.webp" width="1122" height="1402" alt="Вечерняя Казань — фото 3" loading="lazy" decoding="async" srcset="../images/kazan-480.webp 480w, ../images/kazan-768.webp 768w, ../images/kazan.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
       </figure>
     </div>
   </div>
@@ -440,6 +554,11 @@
       <h2><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Частые вопросы</h2>
     </div>
     <div class="faq-list">
+      <details class="faq-item">
+        <summary>Почему цена выше, чем у других экскурсий? <span>+</span></summary>
+        <p class="faq-answer">Потому что это не групповой автобус по минимальной цене. Цена на карточке — за весь маршрут для вашей компании, без чужих туристов в салоне. В стоимость входят аккредитованный гид, минивэн или пеший маршрут в вашем темпе и гибкая логистика. При 4–5 гостях на человека выходит сопоставимо с «индивидуальными» предложениями, но только ваша группа. Оплата после экскурсии, без предоплаты.</p>
+      </details>
+
       <details class="faq-item">
         <summary>Во сколько лучше начинать вечернюю экскурсию? <span>+</span></summary>
         <p class="faq-answer">Оптимальное время зависит от сезона и времени заката, его лучше уточнить под вашу дату.</p>
@@ -471,7 +590,7 @@
     <div class="other-tours-grid">
       <article class="tour-card is-listing-card" data-page-url="../golubye-ozera/">
         <div class="tour-img">
-          <img src="../images/gozera.webp" width="1122" height="1402" alt="Голубые озёра" loading="lazy" decoding="async">
+          <img src="../images/gozera.webp" width="1122" height="1402" alt="Голубые озёра" loading="lazy" decoding="async" srcset="../images/gozera-480.webp 480w, ../images/gozera-768.webp 768w, ../images/gozera.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
           <span class="badge">Природа</span>
         </div>
         <div class="tour-body">
@@ -483,7 +602,7 @@
       </article>
       <article class="tour-card is-listing-card" data-page-url="../sviyazhsk/">
         <div class="tour-img">
-          <img src="../images/svialzhsk.webp" width="1122" height="1402" alt="Остров-град Свияжск" loading="lazy" decoding="async">
+          <img src="../images/svialzhsk.webp" width="1122" height="1402" alt="Остров-град Свияжск" loading="lazy" decoding="async" srcset="../images/svialzhsk-480.webp 480w, ../images/svialzhsk-768.webp 768w, ../images/svialzhsk.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
           <span class="badge">Свияжск</span>
         </div>
         <div class="tour-body">
@@ -495,7 +614,7 @@
       </article>
       <article class="tour-card is-listing-card" data-page-url="../raifa/">
         <div class="tour-img">
-          <img src="../images/raifa.webp" width="1122" height="1402" alt="Раифский монастырь" loading="lazy" decoding="async">
+          <img src="../images/raifa.webp" width="1122" height="1402" alt="Раифский монастырь" loading="lazy" decoding="async" srcset="../images/raifa-480.webp 480w, ../images/raifa-768.webp 768w, ../images/raifa.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
           <span class="badge">Раифа</span>
         </div>
         <div class="tour-body">
@@ -507,7 +626,7 @@
       </article>
       <article class="tour-card is-listing-card" data-page-url="../big-tour-kazan/">
         <div class="tour-img">
-          <img src="../images/kreml.webp" width="1122" height="1402" alt="Большой тур по Казани" loading="lazy" decoding="async">
+          <img src="../images/kreml.webp" width="1122" height="1402" alt="Большой тур по Казани" loading="lazy" decoding="async" srcset="../images/kreml-480.webp 480w, ../images/kreml-768.webp 768w, ../images/kreml.webp 1122w" sizes="(max-width: 760px) 72vw, 272px">
           <span class="badge bonus-badge">Комбо</span>
         </div>
         <div class="tour-body">
@@ -535,7 +654,7 @@
 </div>
 <div class="booking-root" id="bookingSection">
   <div class="booking-widget booking-widget--config"
-       data-price="10 000 ₽"
+       data-price="9 000 ₽"
        data-price-note="за группу"
        data-max-guests="5"
        data-duration="≈ 2 ч"
@@ -612,7 +731,7 @@
                   <ul class="booking-summary-list">
                     <li><span>Дата</span><strong id="summaryDate">—</strong></li>
                     <li><span>Гости</span><strong id="summaryGuests">2</strong></li>
-                    <li><span>Стоимость</span><strong id="summaryPrice">10 000 ₽</strong></li>
+                    <li><span>Стоимость</span><strong id="summaryPrice">9 000 ₽</strong></li>
                   </ul>
                 </div>
               </article>
@@ -657,12 +776,22 @@
         <p class="footer-trust">Индивидуальные экскурсии без предоплаты. Обычно отвечаем в <strong>MAX</strong> в течение 15–60 минут.</p>
       </div>
       <div class="footer-messengers" aria-label="Мессенджеры">
-        <a href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener" class="messenger-chip"><span class="max-icon">M</span>Написать в MAX</a>
+        <a href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener" class="messenger-chip"><span class="max-icon">M</span>Написать в MAX</a>
         <a href="https://t.me/ilnarhh" target="_blank" rel="noopener" class="messenger-chip"><i class="fa-brands fa-telegram-plane"></i>Telegram</a>
+      </div>
+      <div class="footer-platforms" aria-label="Наши профили на платформах">
+        <a class="platform-chip" href="https://www.avito.ru/brands/371bf3afe289d3f3cfc2cfdb6d23a655/all?gdlkerfdnwq=101&page_from=from_item_card_icon&iid=7614801443&sellerId=9743d288a97195966b88fe50e56cc349" target="_blank" rel="noopener">
+          <span class="platform-chip-icon"><img src="../images/platform-avito-icon.png" width="20" height="20" alt=""></span><span>Авито</span>
+        </a>
+        <a class="platform-chip" href="https://russpass.ru/provider-profile/69ff73a50514493e0b51ee31?excursionId=6a33e5b968b83be91710bc8d" target="_blank" rel="noopener">
+          <span class="platform-chip-icon"><img src="../images/platform-russpass-icon.svg" width="20" height="20" alt=""></span><span>Russpass</span>
+        </a>
+        <a class="platform-chip" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener">
+          <span class="platform-chip-icon"><img src="../images/platform-tripster-icon.png" width="24" height="20" alt="Tripster""></span><span>Tripster</span>
+        </a>
       </div>
     </div>
     <nav class="footer-nav" aria-label="Навигация по сайту">
-      <p class="footer-nav-title">Быстрые ссылки</p>
       <div class="footer-nav-links">
         <a href="../index.html#vanTours">Маршруты</a>
         <a href="../index.html#bookingSection">Бронь</a>
@@ -672,9 +801,9 @@
     </nav>
     <div class="footer-partnership" aria-label="Сотрудничество">
       <p class="footer-partnership-title">Для отелей и агентств</p>
-      <p class="footer-partnership-text">Поможем с заездами, группами и гостями отелей.</p>
+      <p class="footer-partnership-text">Поможем в организации тура в Казани: подбор и бронь отеля, организация питания, планирование экскурсионной и культурной программы.</p>
       <p class="footer-partnership-phone">Телефон: <a href="tel:+79655885887">+7 (965) 588-58-87</a></p>
-      <a class="footer-partnership-link" href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener">Обсудить</a>
+      <a class="footer-partnership-link" href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener">Обсудить</a>
     </div>
     <div class="footer-meta">
       <div class="footer-meta-links">
@@ -691,13 +820,15 @@
     Выбрать дату
   </button>
 </div>
-<div class="float-messengers" aria-label="Быстрая связь">
+<div class="bottom-float-stack" id="bottomFloatStack">
+  <div class="float-messengers" aria-label="Быстрая связь">
+  <a class="float-messenger max-float" href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener" aria-label="Написать в MAX">
+    <span class="max-icon">MAX</span>
+  </a>
   <a class="float-messenger telegram-float" href="https://t.me/ilnarhh" target="_blank" rel="noopener" aria-label="Написать в Telegram">
     <i class="fa-brands fa-telegram-plane" aria-hidden="true"></i>
   </a>
-  <a class="float-messenger max-float" href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener" aria-label="Написать в MAX">
-    <span class="max-icon">MAX</span>
-  </a>
+  </div>
 </div>
 <div class="route-map-modal" id="routeMapModal" aria-hidden="true">
   <div class="route-map-modal-backdrop" data-route-map-close tabindex="-1" aria-hidden="true"></div>
@@ -725,7 +856,7 @@
 </div>
 <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
   <button class="gallery-lightbox-close" type="button" aria-label="Закрыть">×</button>
-  <img src="" width="1122" height="1402" alt="">
+  <img class="gallery-lightbox-img" width="1122" height="1402" alt="" decoding="async">
 </div>
 <div class="tour-modal" id="tourModal" aria-hidden="true">
   <div class="tour-modal-backdrop" data-modal-close></div>
@@ -734,8 +865,9 @@
     <div class="tour-modal-scroll" id="tourModalContent"></div>
   </div>
 </div>
+<noscript><div><img src="https://mc.yandex.ru/watch/109480143" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <script src="../js/site-config.js" defer></script>
 <script src="../js/analytics.js" defer></script>
-<script src="../main.js?v=2026060526" defer></script>
+<script src="../main.js?v=2026061523" defer></script>
 </body>
 </html>

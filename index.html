@@ -32,7 +32,7 @@
      "itemListElement":[
        {"@type":"ListItem","position":1,"name":"Экскурсии на минивэне"},
        {"@type":"ListItem","position":2,"name":"Пешие маршруты"},
-       {"@type":"ListItem","position":3,"name":"Увидеть всё в Казани и Татарстане"}
+       {"@type":"ListItem","position":3,"name":"Комбо-маршруты в Казани и Татарстане"}
      ]
    },
    "provider":{
@@ -70,7 +70,7 @@
      {
        "@type":"ListItem",
        "position":4,
-       "name":"Увидеть всё",
+       "name":"Комбо-маршруты",
        "item":"https://tur-vkazan.ru/#comboRoutes"
      }
    ]
@@ -93,7 +93,7 @@
  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
  <link rel="stylesheet" href="styles.css?v=2026060511">
- <link rel="stylesheet" href="styles-additions.css?v=2026060511">
+ <link rel="stylesheet" href="styles-additions.css?v=2026061616">
  <style>
   @media (max-width: 760px){
    .hero-content > .home-hero-trust{
@@ -134,10 +134,10 @@
       </a>
       <nav class="mobile-menu" id="mobileMenu" aria-label="Основная навигация">
         <a href="#vanTours"><i class="fa-solid fa-van-shuttle" aria-hidden="true"></i>Экскурсии на минивэне</a>
+        <a href="#comboRoutes"><i class="fa-solid fa-star" aria-hidden="true"></i>Комбо-маршруты</a>
         <a href="#walkingTours"><i class="fa-solid fa-person-walking" aria-hidden="true"></i>Пешие маршруты</a>
-        <a href="#comboRoutes"><i class="fa-solid fa-route" aria-hidden="true"></i>Увидеть всё</a>
-        <a href="#about"><i class="fa-solid fa-user-tie" aria-hidden="true"></i>О гиде</a>
-        <a href="#bookingSection" data-home-booking-toggle aria-controls="bookingSheet" aria-haspopup="dialog" onclick="return window.homeBookingOpenFromUi ? window.homeBookingOpenFromUi(event) : false;"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Заявка</a>
+        <a href="#bookingSection" data-home-booking-toggle aria-controls="bookingSheet" aria-haspopup="dialog" onclick="return window.homeBookingOpenFromUi ? window.homeBookingOpenFromUi(event) : false;"><i class="fa-solid fa-calendar" aria-hidden="true"></i>Забронировать</a>
+        <a href="blog/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Блог</a>
         <a href="#faq"><i class="fa-solid fa-circle-question" aria-hidden="true"></i>Вопросы</a>
       </nav>
     </div>
@@ -152,27 +152,26 @@
 
  <h1>Индивидуальные экскурсии в Казани</h1>
 
- <p class="hero-trust home-hero-trust" aria-label="Рейтинг 4,89 на Tripster, 9 отзывов">
-  <span class="hero-trust-rating">
-   <i class="fa-solid fa-star" aria-hidden="true"></i>
-   <span class="hero-trust-score">4,89</span>
-   <a class="hero-trust-link" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">
-    <span class="hero-trust-link-full">9 отзывов на Tripster</span>
-    <span class="hero-trust-link-short" aria-hidden="true">Tripster · 9</span>
-   </a>
-  </span>
-  <span class="hero-trust-guide">Лилия · гид-историк</span>
- </p>
+ <p class="hero-price-intro">от 7 000 ₽ за компанию</p>
+
+ <ul class="hero-trust-list" aria-label="Почему нам доверяют">
+  <li><i class="fa-solid fa-van-shuttle" aria-hidden="true"></i><span>Honda Stepwgn</span></li>
+  <li><i class="fa-solid fa-route" aria-hidden="true"></i><span>600+ экскурсий</span></li>
+  <li><i class="fa-solid fa-star" aria-hidden="true"></i><span><strong class="hero-trust-score">4,89</strong> <a class="hero-trust-link" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer">Tripster</a> · Лилия · аккредитованный гид</span></li>
+ </ul>
 
  <p class="hero-text">Покажем лучшие локации Казани в деталях и без спешки.</p>
- <p class="hero-trustline">Для пар, семей и небольших компаний.</p>
 
  <div class="hero-buttons">
  <div class="hero-actions" aria-label="Действия">
-  <button class="hero-primary-cta" type="button" data-home-booking-toggle aria-controls="bookingSheet" aria-haspopup="dialog" onclick="return window.homeBookingOpenFromUi ? window.homeBookingOpenFromUi(event) : false;">Проверить дату</button>
+  <a class="hero-primary-cta" href="#vanTours"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i><span>Смотреть экскурсии</span></a>
  </div>
  </div>
 </div>
+</div>
+<a class="hero-scroll-hint" href="#vanTours" aria-label="Смотреть экскурсии">
+ <i class="fa-solid fa-chevron-down"></i>
+</a>
 </div>
 
  </section>
@@ -296,7 +295,7 @@
  </div>
  </article>
 
- <article class="tour-card extra-tour hidden" data-page-url="sviyazhsk/">
+ <article class="tour-card extra-tour" data-page-url="sviyazhsk/">
  <div class="tour-img">
  <img src="images/svialzhsk.webp" width="1122" height="1402" alt="Остров-град Свияжск — экскурсия на минивэне из Казани" loading="lazy" decoding="async">
  </div>
@@ -324,155 +323,11 @@
  </div>
  </section>
 
- <section id="walkingTours">
- <div class="container">
- <div class="section-head">
- <h2><i class="fa-solid fa-person-walking" aria-hidden="true"></i>Пешие маршруты</h2>
-   <div class="carousel-actions" data-target="walkingTours">
-            <button class="carousel-arrow" type="button" data-dir="-1" aria-label="Назад">‹</button>
-            <button class="carousel-arrow" type="button" data-dir="1" aria-label="Вперёд">›</button>
-          </div>
-        </div>
-
-	 <div class="scroll-hint">Листайте</div>
-        
-  
-<div class="tours-grid">
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/univer.webp" width="1122" height="1402" alt="Казанский университет — пешая экскурсия по историческому кампусу" loading="lazy" decoding="async">
- <span class="badge">КФУ</span>
- </div>
- <div class="tour-body">
- <h3>Казанский университет — более 200 лет истории</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>1,5 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 000 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">🎓 Университетский городок и знаменитые выпускники</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казанский университет — более 200 лет истории">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="kazanskiy-universitet/" data-tour="Казанский университет — более 200 лет истории">Подробнее →</a>
-</div>
- </div>
- </article>
-
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/gostdvor.webp" width="1086" height="1448" alt="Гостиный двор Казани — пешая экскурсия по старому городу" loading="lazy" decoding="async">
- <span class="badge">Музей</span>
- </div>
- <div class="tour-body">
- <h3>Жемчужины Гостиного двора</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>2 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">🏛️ Старый город, музей и Гостиный двор</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Жемчужины Гостиного двора">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="zhemchuzhiny-gostinogo-dvora/" data-tour="Жемчужины Гостиного двора">Подробнее →</a>
-</div>
- </div>
- </article>
-
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/zhemchKazany.webp" width="1122" height="1402" alt="Жемчужины Казани — пешая прогулка по историческому центру" loading="lazy" decoding="async">
- <span class="badge">Казань</span>
- </div>
- <div class="tour-body">
- <h3>Жемчужины Казани</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>2 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">✨ Историческая Казань и Кремлёвская набережная</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Жемчужины Казани">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="zhemchuzhiny-kazani/" data-tour="Жемчужины Казани">Подробнее →</a>
-</div>
- </div>
- </article>
-
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/kremlin.webp" width="1086" height="1448" alt="Казанский Кремль и мечеть Кул-Шариф — пешая экскурсия" loading="lazy" decoding="async">
- <span class="badge">Кремль</span>
- </div>
- <div class="tour-body">
- <h3>Казань на стыке двух цивилизаций</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>2 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">🕌 Кремль, мечеть Кул-Шариф и легенды города</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казань на стыке двух цивилизаций">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="kazan-dve-tsivilizacii/" data-tour="Казань на стыке двух цивилизаций">Подробнее →</a>
-</div>
- </div>
- </article>
-
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/gorod_zilantovyh.webp" width="1122" height="1402" alt="Казань — город Зилантовых легенд, пешая прогулка по мифам города" loading="lazy" decoding="async">
- <span class="badge">Легенды</span>
- </div>
- <div class="tour-body">
- <h3>Казань — город Зилантовых легенд</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>2 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">🐉 Прогулка по мифам, символам и старой Казани</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казань — город Зилантовых легенд">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="kazan-zilanty/" data-tour="Казань — город Зилантовых легенд">Подробнее →</a>
-</div>
- </div>
- </article>
-
- <article class="tour-card">
- <div class="tour-img">
- <img src="images/baumana.webp" width="1122" height="1402" alt="Улица Баумана в Казани — пешая экскурсия по главной пешеходной улице" loading="lazy" decoding="async">
- <span class="badge">Баумана</span>
- </div>
- <div class="tour-body">
- <h3>Улица Баумана и посадские чудеса</h3>
- <div class="tour-meta">
- <span><i class="fa-regular fa-clock"></i>2 часа</span>
- <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
- <span><i class="fa-solid fa-person-walking"></i>пешком</span>
- <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
- </div>
- <div class="tour-audience">🚶 Главная пешеходная улица и городские истории</div>
- <div class="tour-card-actions">
-<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Улица Баумана и посадские чудеса">Проверить дату</button>
-<a class="tour-btn tour-btn--more" href="baumana-posad/" data-tour="Улица Баумана и посадские чудеса">Подробнее →</a>
-</div>
- </div>
- </article>
-
- </div>
- </div>
- </section>
-
  <section id="comboRoutes">
  <div class="container">
  <div class="section-head">
  <div class="section-title-group">
- <h2><i class="fa-solid fa-star" aria-hidden="true"></i>Увидеть всё</h2>
+ <h2><i class="fa-solid fa-star" aria-hidden="true"></i>Комбо-маршруты</h2>
  <p class="section-subtitle">Выберите один маршрут или соберите спокойную поездку на 2 дня</p>
  </div>
    <div class="carousel-actions" data-target="comboRoutes">
@@ -594,57 +449,212 @@
  </div>
  </section>
 
+ <section id="walkingTours">
+ <div class="container">
+ <div class="section-head">
+ <h2><i class="fa-solid fa-person-walking" aria-hidden="true"></i>Пешие маршруты</h2>
+   <div class="carousel-actions" data-target="walkingTours">
+            <button class="carousel-arrow" type="button" data-dir="-1" aria-label="Назад">‹</button>
+            <button class="carousel-arrow" type="button" data-dir="1" aria-label="Вперёд">›</button>
+          </div>
+        </div>
+
+	 <div class="scroll-hint">Листайте</div>
+        
+  
+<div class="tours-grid">
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/univer.webp" width="1122" height="1402" alt="Казанский университет — пешая экскурсия по историческому кампусу" loading="lazy" decoding="async">
+ <span class="badge">КФУ</span>
+ </div>
+ <div class="tour-body">
+ <h3>Казанский университет</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>1,5 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 000 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">🎓 Университетский городок и знаменитые выпускники</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казанский университет">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="kazanskiy-universitet/" data-tour="Казанский университет">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/gostdvor.webp" width="1086" height="1448" alt="Гостиный двор Казани — пешая экскурсия по старому городу" loading="lazy" decoding="async">
+ <span class="badge">Музей</span>
+ </div>
+ <div class="tour-body">
+ <h3>Жемчужины Гостиного двора</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>2 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">🏛️ Старый город, музей и Гостиный двор</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Жемчужины Гостиного двора">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="zhemchuzhiny-gostinogo-dvora/" data-tour="Жемчужины Гостиного двора">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/zhemchKazany.webp" width="1122" height="1402" alt="Жемчужины Казани — пешая прогулка по историческому центру" loading="lazy" decoding="async">
+ <span class="badge">Казань</span>
+ </div>
+ <div class="tour-body">
+ <h3>Жемчужины Казани</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>2 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">✨ Историческая Казань и Кремлёвская набережная</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Жемчужины Казани">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="zhemchuzhiny-kazani/" data-tour="Жемчужины Казани">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/kremlin.webp" width="1086" height="1448" alt="Казанский Кремль и мечеть Кул-Шариф — пешая экскурсия" loading="lazy" decoding="async">
+ <span class="badge">Кремль</span>
+ </div>
+ <div class="tour-body">
+ <h3>Казань на стыке двух цивилизаций</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>2 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">🕌 Кремль, мечеть Кул-Шариф и легенды города</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казань на стыке двух цивилизаций">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="kazan-dve-tsivilizacii/" data-tour="Казань на стыке двух цивилизаций">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/gorod_zilantovyh.webp" width="1122" height="1402" alt="Казань — город Зилантовых легенд, пешая прогулка по мифам города" loading="lazy" decoding="async">
+ <span class="badge">Легенды</span>
+ </div>
+ <div class="tour-body">
+ <h3>Казань — город Зилантовых легенд</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>2 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">🐉 Прогулка по мифам, символам и старой Казани</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Казань — город Зилантовых легенд">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="kazan-zilanty/" data-tour="Казань — город Зилантовых легенд">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ <article class="tour-card">
+ <div class="tour-img">
+ <img src="images/baumana.webp" width="1122" height="1402" alt="Улица Баумана в Казани — пешая экскурсия по главной пешеходной улице" loading="lazy" decoding="async">
+ <span class="badge">Баумана</span>
+ </div>
+ <div class="tour-body">
+ <h3>Улица Баумана и посадские чудеса</h3>
+ <div class="tour-meta">
+ <span><i class="fa-regular fa-clock"></i>2 часа</span>
+ <span><i class="fa-solid fa-ruble-sign"></i>7 500 ₽</span>
+ <span><i class="fa-solid fa-person-walking"></i>пешком</span>
+ <span><i class="fa-solid fa-users"></i>до 7 гостей</span>
+ </div>
+ <div class="tour-audience">🚶 Главная пешеходная улица и городские истории</div>
+ <div class="tour-card-actions">
+<button type="button" class="tour-btn tour-btn--book" data-action="book" data-tour="Улица Баумана и посадские чудеса">Проверить дату</button>
+<a class="tour-btn tour-btn--more" href="baumana-posad/" data-tour="Улица Баумана и посадские чудеса">Подробнее →</a>
+</div>
+ </div>
+ </article>
+
+ </div>
+ </div>
+ </section>
+
  <section id="about">
  <div class="container">
- <div class="guide-editorial" aria-label="О гиде">
+ <h2 class="section-title">Ваш экипаж</h2>
+ <div class="crew-grid">
+ <div class="guide-editorial tour-guide-card" aria-label="О гиде">
  <div class="guide-editorial-photo">
- <img src="images/ava.webp" width="1144" height="1375" alt="Лилия, гид-историк" loading="lazy" decoding="async">
+ <img src="images/ava.webp" width="1144" height="1375" alt="Лилия, гид-экскурсовод" loading="lazy" decoding="async" srcset="images/ava-480.webp 480w, images/ava-768.webp 768w, images/ava.webp 1144w" sizes="(max-width: 760px) 50vw, 360px">
  </div>
  <div class="guide-editorial-copy">
  <p class="guide-editorial-kicker">Личный проводник</p>
  <h2>Лилия</h2>
- <p class="guide-editorial-role">Аккредитованный гид-историк, старший научный сотрудник Национального музея РТ</p>
- <p class="guide-editorial-text">Более 5 лет экскурсионной практики и 200+ проведённых экскурсий. С Лилией вы идёте в комфортном темпе, задаёте вопросы и видите Казань через детали, которые легко пропустить самостоятельно.</p>
+ <p class="guide-editorial-role">Аккредитованный гид-экскурсовод, старший научный сотрудник Национального музея РТ · 600+ экскурсий по Казани</p>
+ <p class="guide-editorial-text">Комфортный темп, живые истории и остановки для фото — без спешки и больших групп. Помогает собрать цельную картину города и Татарстана за один маршрут.</p>
+
+  <div class="about-reviews reviews-compact-wrap">
+   <a class="reviews-compact" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer" aria-label="Отзывы на Tripster: рейтинг 4,89 из 5, 9 отзывов">
+    <span class="reviews-compact-score"><i class="fa-solid fa-star" aria-hidden="true"></i><strong>4,89</strong></span>
+    <span class="reviews-compact-copy">9 отзывов на Tripster · гости отмечают спокойный темп и живой рассказ Лилии</span>
+    <span class="reviews-compact-link">Смотреть</span>
+   </a>
+  </div>
+  <div class="about-platforms" aria-label="Профили на других платформах">
+   <a class="platform-chip" href="https://www.avito.ru/brands/371bf3afe289d3f3cfc2cfdb6d23a655/all?gdlkerfdnwq=101&page_from=from_item_card_icon&iid=7614801443&sellerId=9743d288a97195966b88fe50e56cc349" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="images/platform-avito-icon.png" width="20" height="20" alt=""></span>
+    <span>Авито</span>
+   </a>
+   <a class="platform-chip" href="https://russpass.ru/provider-profile/69ff73a50514493e0b51ee31?excursionId=6a33e5b968b83be91710bc8d" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="images/platform-russpass-icon.svg" width="20" height="20" alt=""></span>
+    <span>Russpass</span>
+   </a>
+   <a class="platform-chip" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener">
+    <span class="platform-chip-icon"><img src="images/platform-tripster-icon.png" width="20" height="20" alt="Tripster"></span>
+    <span>Tripster</span>
+   </a>
+  </div>
  </div>
 </div>
-</div>
-</section>
 
-<section id="reviews" class="home-reviews-section" aria-label="Отзывы гостей">
- <div class="container">
-  <a class="reviews-compact" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener noreferrer" aria-label="Отзывы на Tripster: рейтинг 4,89 из 5, 9 отзывов">
-   <span class="reviews-compact-score"><i class="fa-solid fa-star" aria-hidden="true"></i><strong>4,89</strong></span>
-   <span class="reviews-compact-copy">9 отзывов на Tripster · гости отмечают спокойный темп и живой рассказ Лилии</span>
-   <span class="reviews-compact-link">Смотреть</span>
-  </a>
- </div>
-</section>
-
-<section id="van" class="home-van-section" aria-label="Наш минивэн">
- <div class="container">
-  <div class="home-van-editorial">
-   <div class="home-van-editorial-copy">
-    <p class="home-van-kicker">Как проходят поездки</p>
-    <h2>Наш минивэн</h2>
-    <p class="home-van-lead">Минивэн до 5 гостей</p>
-    <p class="home-van-text">Поездки проходят в небольших группах — спокойно, без спешки и с комфортными остановками по маршруту. Цена на сайте указана за маршрут для вашей компании, а не за человека.</p>
-    <ul class="home-van-points">
-     <li>Только ваша компания — без группового автобуса и чужих гостей</li>
-     <li>Маршруты на минивэне начинаются у Казанского кремля</li>
-     <li>При необходимости заберём из удобной точки в центре города</li>
-    </ul>
-    <div class="home-van-actions">
-     <button class="home-van-video-btn" type="button" data-action="salon-video">
-      <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
-      Видео салона
-     </button>
-     <a class="home-van-catalog-link" href="#vanTours">Смотреть маршруты на минивэне</a>
-    </div>
-   </div>
-   <div class="home-van-editorial-photo">
-    <img src="images/minivan.webp" width="1717" height="916" alt="Белый минивэн у набережной Казани" loading="lazy" decoding="async">
+ <div class="home-van-editorial tour-guide-card" aria-label="Наш минивэн">
+  <div class="home-van-editorial-photo">
+   <img src="images/minivan.webp" width="768" height="1024" alt="Honda Stepwgn для экскурсий в Казани" loading="lazy" decoding="async" srcset="images/minivan-480.webp 480w, images/minivan-768.webp 768w, images/minivan.webp 768w" sizes="(max-width: 760px) 50vw, 360px">
+  </div>
+  <div class="home-van-editorial-copy">
+   <p class="home-van-kicker">Как проходят поездки</p>
+   <h2>Honda Stepwgn</h2>
+   <p class="home-van-lead">Минивэн до 5 гостей</p>
+   <p class="home-van-text">Поездки проходят в небольших группах — спокойно, без спешки и с комфортными остановками по маршруту. Цена на сайте указана за маршрут для вашей компании, а не за человека.</p>
+   <ul class="home-van-points">
+    <li>Только ваша компания — без группового автобуса и чужих гостей</li>
+    <li>Кондиционер, чистый салон, комфортные сиденья</li>
+    <li>Маршруты на минивэне начинаются у Казанского кремля</li>
+   </ul>
+   <div class="home-van-actions">
+    <button class="home-van-video-btn" type="button" data-action="salon-video">
+     <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+     Видео салона
+    </button>
+    <a class="home-van-catalog-link" href="#vanTours">Смотреть маршруты на минивэне</a>
    </div>
   </div>
+ </div>
+ </div>
  </div>
 </section>
 
@@ -689,7 +699,7 @@
     Выбрать дату
    </button>
    <div class="home-booking-messengers" aria-label="Написать напрямую">
-    <a href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener"><span class="max-icon">M</span>MAX</a>
+    <a href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener"><span class="max-icon">M</span>MAX</a>
     <a href="https://t.me/ilnarhh" target="_blank" rel="noopener"><i class="fa-brands fa-telegram-plane" aria-hidden="true"></i>Telegram</a>
    </div>
   </div>
@@ -733,14 +743,14 @@
            <option value="Остров-град Свияжск" data-price="17 000 ₽" data-image="images/svialzhsk.webp">Остров-град Свияжск</option>
           </optgroup>
           <optgroup label="Пешком">
-           <option value="Казанский университет — более 200 лет истории" data-price="7 000 ₽" data-image="images/univer.webp">Казанский университет</option>
+           <option value="Казанский университет" data-price="7 000 ₽" data-image="images/univer.webp">Казанский университет</option>
            <option value="Жемчужины Гостиного двора" data-price="7 000 ₽" data-image="images/gostdvor.webp">Жемчужины Гостиного двора</option>
            <option value="Жемчужины Казани" data-price="7 000 ₽" data-image="images/zhemchKazany.webp">Жемчужины Казани</option>
            <option value="Казань на стыке двух цивилизаций" data-price="7 000 ₽" data-image="images/kremlin.webp">Казань на стыке двух цивилизаций</option>
            <option value="Казань — город Зилантовых легенд" data-price="7 000 ₽" data-image="images/gorod_zilantovyh.webp">Казань — город Зилантовых легенд</option>
            <option value="Улица Баумана и посадские чудеса" data-price="7 500 ₽" data-image="images/baumana.webp">Улица Баумана и посадские чудеса</option>
           </optgroup>
-          <optgroup label="Увидеть всё">
+          <optgroup label="Комбо-маршруты">
            <option value="Большой тур по Казани" data-price="14 000 ₽" data-image="images/kreml.webp">Большой тур по Казани</option>
            <option value="Большой тур по Татарстану" data-price="25 000 ₽" data-image="images/big tour.webp">Большой тур по Татарстану</option>
            <option value="Казань и Храм всех религий" data-price="15 000 ₽" data-image="images/hram.webp">Казань и Храм всех религий</option>
@@ -825,7 +835,7 @@
         <button class="booking-submit-btn booking-submit-btn--widget" type="submit" id="bookingSubmit" hidden data-default-label="Отправить заявку">Отправить заявку</button>
        </footer>
       </div>
-      <p class="booking-alt-contact booking-alt-contact--max"><a href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener">Написать в MAX</a><span class="booking-alt-contact-sep"> · </span><a href="https://t.me/ilnarhh" target="_blank" rel="noopener">Telegram</a></p>
+      <p class="booking-alt-contact booking-alt-contact--max"><a href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener">Написать в MAX</a><span class="booking-alt-contact-sep"> · </span><a href="https://t.me/ilnarhh" target="_blank" rel="noopener">Telegram</a></p>
       <p class="booking-sheet-footnote">Время старта согласуем после заявки.</p>
      </form>
     </div>
@@ -852,6 +862,18 @@
  </div>
  </div>
  </section>
+
+<section class="tour-mid-cta" aria-label="Забронировать">
+  <div class="container">
+    <div class="tour-mid-cta-inner">
+      <p class="tour-mid-cta-text">Выберите маршрут и удобную дату — подтвердим заявку в течение нескольких часов</p>
+      <a class="tour-mid-cta-btn" href="#bookingSection">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+        Выбрать дату
+      </a>
+    </div>
+  </div>
+</section>
 
  <section id="faq">
  <div class="container">
@@ -920,8 +942,19 @@
  <p class="footer-trust">Индивидуальные экскурсии без предоплаты. Обычно отвечаем в <strong>MAX</strong> в течение 15–60 минут.</p>
  </div>
  <div class="footer-messengers" aria-label="Мессенджеры">
- <a href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener" class="messenger-chip"><span class="max-icon">M</span>Написать в MAX</a>
+ <a href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener" class="messenger-chip"><span class="max-icon">M</span>Написать в MAX</a>
  <a href="https://t.me/ilnarhh" target="_blank" rel="noopener" class="messenger-chip"><i class="fa-brands fa-telegram-plane"></i>Telegram</a>
+ </div>
+ <div class="footer-platforms" aria-label="Наши профили на платформах">
+ <a class="platform-chip" href="https://www.avito.ru/brands/371bf3afe289d3f3cfc2cfdb6d23a655/all?gdlkerfdnwq=101&page_from=from_item_card_icon&iid=7614801443&sellerId=9743d288a97195966b88fe50e56cc349" target="_blank" rel="noopener">
+  <span class="platform-chip-icon"><img src="images/platform-avito-icon.png" width="20" height="20" alt=""></span><span>Авито</span>
+ </a>
+ <a class="platform-chip" href="https://russpass.ru/provider-profile/69ff73a50514493e0b51ee31?excursionId=6a33e5b968b83be91710bc8d" target="_blank" rel="noopener">
+  <span class="platform-chip-icon"><img src="images/platform-russpass-icon.svg" width="20" height="20" alt=""></span><span>Russpass</span>
+ </a>
+ <a class="platform-chip" href="https://experience.tripster.ru/guide/1487446/" target="_blank" rel="noopener">
+  <span class="platform-chip-icon"><img src="images/platform-tripster-icon.png" width="24" height="20" alt="Tripster"></span><span>Tripster</span>
+ </a>
  </div>
  </div>
  <nav class="footer-nav" aria-label="Навигация по сайту">
@@ -929,7 +962,7 @@
  <div class="footer-nav-links">
  <a href="#vanTours">Маршруты</a>
  <a href="#bookingSection" data-home-booking-toggle aria-controls="bookingSheet" aria-haspopup="dialog" onclick="return window.homeBookingOpenFromUi ? window.homeBookingOpenFromUi(event) : false;">Бронь</a>
- <a href="#reviews">Отзывы</a>
+ <a href="#about">Отзывы</a>
  <a href="#faq">FAQ</a>
  </div>
  </nav>
@@ -937,7 +970,7 @@
  <p class="footer-partnership-title">Для отелей и агентств</p>
  <p class="footer-partnership-text">Поможем с заездами, группами и гостями отелей.</p>
  <p class="footer-partnership-phone">Телефон: <a href="tel:+79655885887">+7 (965) 588-58-87</a></p>
- <a class="footer-partnership-link" href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener">Обсудить</a>
+ <a class="footer-partnership-link" href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener">Обсудить</a>
  </div>
  <div class="footer-meta">
  <div class="footer-meta-links">
@@ -964,7 +997,7 @@
  <a class="float-messenger telegram-float" href="https://t.me/ilnarhh" target="_blank" rel="noopener" aria-label="Написать в Telegram">
  <i class="fa-brands fa-telegram-plane" aria-hidden="true"></i>
  </a>
- <a class="float-messenger max-float" href="https://max.ru/u/f9LHodD0cOKJokuphL6-wttt-3MMWtmwtz7QzxmG40DavcEPDlAozcb2nC4" target="_blank" rel="noopener" aria-label="Написать в MAX">
+ <a class="float-messenger max-float" href="https://max.ru/u/f9LHodD0cOIVCTBz97fgtCXyQKR53j3cPgV-VmOSaLTc6NPqZxZAqS7ZC-8" target="_blank" rel="noopener" aria-label="Написать в MAX">
  <span class="max-icon">MAX</span>
  </a>
  </div>
